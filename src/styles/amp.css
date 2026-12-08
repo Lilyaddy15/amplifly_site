@@ -317,7 +317,7 @@ body.amp { margin: 0; background: var(--white); color: var(--deep-navy); font-fa
 .film__play:focus-visible { outline-offset: -4px; }
 .film figcaption { margin-top: 16px; max-width: 70ch; }
 @media (min-width: 960px) { .film { margin-bottom: 96px; } }
-.gate { margin: 0 0 64px; max-width: 640px; }
+.waitlist.gate { margin: 0 0 64px; max-width: 640px; }
 .gate[hidden] { display: none; }
 .gate__row { display: grid; gap: 16px; margin-top: 16px; }
 .gate__row .btn { justify-self: start; }
