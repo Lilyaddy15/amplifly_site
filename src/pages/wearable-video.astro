@@ -1,0 +1,135 @@
+---
+// Passcode-protected walkthrough video for invited viewers. The video and its poster are stored as
+// AES-GCM ciphertext (see scripts/lock-video.mjs); the key is derived in the browser from the passcode,
+// so nothing on this page, in the repo or on the CDN plays without it. Not linked from anywhere.
+import Layout from '../layouts/Layout.astro';
+import Footer from '../components/Footer.astro';
+import PageHead from '../components/PageHead.astro';
+import lock from '../data/wearable-video.lock.json';
+---
+
+<Layout title="The wearable, in three minutes" description="A private walkthrough video for invited viewers." noindex>
+  <PageHead
+    eyebrow="For invited viewers"
+    title="The whole system,"
+    accent="in three minutes."
+    lead="This page is private. Enter the passcode you were sent to watch the walkthrough."
+  />
+
+  <section class="band band--tight" data-theme="navy" style="padding-top:0">
+    <div class="wrap">
+      <form class="gate waitlist" id="gate" data-lock={JSON.stringify(lock)}>
+        <p class="eyebrow">Passcode</p>
+        <div class="gate__row">
+          <div class="field">
+            <input type="password" id="gate-code" name="passcode" required autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Passcode" />
+            <label for="gate-code">Passcode</label>
+          </div>
+          <button class="btn btn--primary" type="submit" id="gate-btn">Unlock <span class="arrow">→</span></button>
+        </div>
+        <p class="small gate__msg" id="gate-msg" role="status" aria-live="polite"></p>
+      </form>
+
+      <figure class="film" id="film" hidden>
+        <div class="film__frame">
+          <video id="wearable-film" controls preload="metadata" playsinline width="1920" height="1080" aria-label="Amplifly and the BioProxal wearable: a three-minute walkthrough"></video>
+        </div>
+        <figcaption class="small">
+          The five brain states, inside the BioProxal band, and how its numbers reach the app. Made
+          with Michael Moschello of BioProxal. The dates and unit costs shown are project targets, not
+          release commitments. Please don't share this link publicly.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <Footer />
+</Layout>
+
+<script>
+  type Lock = { salt: string; iterations: number; check: string; video: string; poster: string; videoType: string; posterType: string };
+
+  const form = document.getElementById('gate') as HTMLFormElement;
+  const input = document.getElementById('gate-code') as HTMLInputElement;
+  const btn = document.getElementById('gate-btn') as HTMLButtonElement;
+  const msg = document.getElementById('gate-msg') as HTMLParagraphElement;
+  const film = document.getElementById('film') as HTMLElement;
+  const video = document.getElementById('wearable-film') as HTMLVideoElement;
+  const lock: Lock = JSON.parse(form.dataset.lock!);
+
+  const b64 = (s: string) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const say = (text: string) => { msg.textContent = text; };
+
+  const deriveKey = async (passcode: string) => {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(passcode.normalize('NFKC')), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt: b64(lock.salt), iterations: lock.iterations, hash: 'SHA-256' },
+      base, { name: 'AES-GCM', length: 256 }, false, ['decrypt'],
+    );
+  };
+
+  // Blob layout: iv (12 bytes) || ciphertext || tag. A wrong key fails the tag check and throws.
+  const open = (key: CryptoKey, blob: Uint8Array) =>
+    crypto.subtle.decrypt({ name: 'AES-GCM', iv: blob.slice(0, 12) }, key, blob.slice(12));
+
+  const download = async (url: string, onProgress: (frac: number) => void) => {
+    const res = await fetch(url);
+    if (!res.ok || !res.body) throw new Error(`fetch ${res.status}`);
+    const total = Number(res.headers.get('content-length')) || 0;
+    const reader = res.body.getReader();
+    const parts: Uint8Array[] = [];
+    let got = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      parts.push(value); got += value.length;
+      if (total) onProgress(got / total);
+    }
+    const out = new Uint8Array(got);
+    let o = 0;
+    for (const p of parts) { out.set(p, o); o += p.length; }
+    return out;
+  };
+
+  const unlock = async (passcode: string, remember: boolean) => {
+    btn.disabled = true; input.disabled = true;
+    try {
+      say('Checking…');
+      const key = await deriveKey(passcode);
+      try { await open(key, b64(lock.check)); }
+      catch { say("That's not it. Check the passcode you were sent and try again."); return false; }
+      if (remember) { try { sessionStorage.setItem('wearable-video', passcode); } catch {} }
+
+      const [posterBytes, videoBytes] = await Promise.all([
+        download(lock.poster, () => {}),
+        download(lock.video, f => say(`Downloading video… ${Math.round(f * 100)}%`)),
+      ]);
+      say('Unlocking…');
+      const poster = await open(key, posterBytes);
+      const media = await open(key, videoBytes);
+      video.poster = URL.createObjectURL(new Blob([poster], { type: lock.posterType }));
+      video.src = URL.createObjectURL(new Blob([media], { type: lock.videoType }));
+      form.hidden = true;
+      film.hidden = false;
+      film.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return true;
+    } catch (err) {
+      say('Something went wrong loading the video. Reload the page and try again.');
+      console.error(err);
+      return false;
+    } finally {
+      btn.disabled = false; input.disabled = false;
+    }
+  };
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const code = input.value.trim();
+    if (code) unlock(code, true);
+  });
+
+  // Same tab, same session: don't ask twice.
+  try {
+    const saved = sessionStorage.getItem('wearable-video');
+    if (saved) unlock(saved, false);
+  } catch {}
+</script>

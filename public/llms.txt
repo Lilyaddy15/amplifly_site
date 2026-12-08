@@ -37,7 +37,6 @@
 - BioProxal is a separate company, founded by Michael Moschello, building a wrist-worn optical sensor specifically for Amplifly. It connects over Bluetooth LE while the app is open.
 - Flow score, heart rate, HRV, SpO2 and breathing rate are computed on the wearable; the app receives only finished numbers, never raw signals.
 - The wearable will be optional. It is not in the App Store or Google Play build, there is no release date, and the privacy policy will be updated before a wearable-enabled version ships. Waitlist: https://amplifly.me/#wearable-waitlist
-- A three-minute video walkthrough of the app and the wearable (brain states, inside the band, wrist to app) is on the homepage: https://amplifly.me/#wearable-video
 
 ## Pages
 

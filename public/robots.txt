@@ -1,6 +1,8 @@
 # amplifly.me — everyone is welcome to crawl this site.
 User-agent: *
 Allow: /
+# A passcode-protected page for invited viewers; nothing to index there.
+Disallow: /wearable-video/
 
 # AI assistants and answer engines, named explicitly so the intent is unambiguous.
 User-agent: GPTBot

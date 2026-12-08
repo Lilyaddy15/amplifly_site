@@ -317,6 +317,12 @@ body.amp { margin: 0; background: var(--white); color: var(--deep-navy); font-fa
 .film__play:focus-visible { outline-offset: -4px; }
 .film figcaption { margin-top: 16px; max-width: 70ch; }
 @media (min-width: 960px) { .film { margin-bottom: 96px; } }
+.gate { margin: 0 0 64px; max-width: 640px; }
+.gate[hidden] { display: none; }
+.gate__row { display: grid; gap: 16px; margin-top: 16px; }
+.gate__row .btn { justify-self: start; }
+.gate__msg { min-height: 20px; margin-top: 14px; }
+@media (min-width: 600px) { .gate__row { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } }
 
 /* ---------- Wearable waitlist ---------- */
 .waitlist { margin-top: 40px; padding: 28px; border-radius: 20px; background: var(--surface-raised); }
