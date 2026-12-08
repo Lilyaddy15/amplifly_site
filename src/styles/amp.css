@@ -306,6 +306,19 @@ body.amp { margin: 0; background: var(--white); color: var(--deep-navy); font-fa
 .devlist p { margin: 0; font-size: 15px; line-height: 24px; color: var(--ink-muted); }
 @media (min-width: 720px) { .devlist { grid-template-columns: 1fr 1fr; } }
 
+/* ---------- Wearable film ---------- */
+.film { margin: 0 0 64px; }
+.film__label { margin-bottom: 16px; }
+.film__frame { position: relative; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; background: var(--navy-light); box-shadow: inset 0 0 0 1px var(--line), 0 40px 80px -40px rgba(0, 0, 0, .6); }
+.film__frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.film__play { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; border: 0; padding: 0; background: linear-gradient(to top, rgba(21, 39, 63, .5), rgba(21, 39, 63, 0) 55%); cursor: pointer; }
+.film__play[hidden] { display: none; }
+.film__play span { display: inline-flex; align-items: center; gap: 10px; font: 800 16px/1 var(--font-avenir); padding: 18px 28px 18px 22px; border-radius: 9999px; background: var(--accent); color: var(--on-accent); box-shadow: 0 20px 40px -20px rgba(0, 0, 0, .6); transition: transform 200ms var(--ease), background-color 200ms var(--ease); }
+.film__play:hover span { transform: scale(1.04); background: var(--soft-blue); }
+.film__play:focus-visible { outline-offset: -4px; }
+.film figcaption { margin-top: 16px; max-width: 70ch; }
+@media (min-width: 960px) { .film { margin-bottom: 96px; } }
+
 /* ---------- Wearable waitlist ---------- */
 .waitlist { margin-top: 40px; padding: 28px; border-radius: 20px; background: var(--surface-raised); }
 .waitlist__form { display: grid; gap: 20px; margin-top: 8px; }

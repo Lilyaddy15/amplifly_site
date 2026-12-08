@@ -88,6 +88,26 @@ export const app = {
   inLanguage: 'en',
 };
 
+// The three-minute walkthrough embedded in the wearable section of the homepage.
+export const walkthroughVideo = {
+  '@type': 'VideoObject',
+  '@id': `${SITE}/#walkthrough-video`,
+  name: 'Amplifly and the BioProxal wearable in three minutes',
+  description:
+    'A walkthrough of the whole system: the five brain states, inside the BioProxal band, and how ' +
+    'the numbers it computes reach the Amplifly app. Dates and unit costs shown are project targets.',
+  thumbnailUrl: [`${SITE}/video/amplifly-walkthrough-poster.jpg`],
+  contentUrl: `${SITE}/video/amplifly-walkthrough-1080.mp4`,
+  embedUrl: `${SITE}/#wearable-video`,
+  uploadDate: '2026-12-08',
+  duration: 'PT2M56S',
+  width: 1920,
+  height: 1080,
+  inLanguage: 'en',
+  about: { '@id': APP_ID },
+  publisher: { '@id': ORG_ID },
+};
+
 export const baseGraph = [organization, website, app];
 
 type Crumb = [name: string, path: string];
