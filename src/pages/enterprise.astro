@@ -6,9 +6,9 @@ import { APP_STORE_NAME } from '../consts';
 import { webPage, breadcrumbs, faqPage } from '../lib/schema';
 
 const description =
-  'Amplifly runs workplace pilots with employers who have neurodivergent inclusion programs. ' +
+  'Amplifly runs paid workplace pilots with employers who have neurodivergent inclusion programs, and volume access for the ones that go further. ' +
   'Neurodivergent employees get a private tool for understanding their own brain; your organization never sees anyone\'s data. ' +
-  'How a pilot works, what you get, and how to start one.';
+  'How a pilot works, what it includes, what comes after, and how to start one.';
 
 const why = [
   {
@@ -28,7 +28,7 @@ const why = [
 const steps = [
   {
     title: 'Scope it with us',
-    desc: 'Who the pilot is for, how many people (most cohorts are 10 to 50), how long (usually 8 to 12 weeks), and what a good result would look like for your program. One call, then a one-page plan.',
+    desc: 'Who the pilot is for, how many people (most cohorts are 10 to 50), how long (usually 8 to 12 weeks), and what a good result would look like for your program. One call, then a one-page plan with a price. Pilots are paid: the fee covers access for the cohort, the kickoff, the surveys, and the read-out.',
   },
   {
     title: 'Participants opt in',
@@ -44,7 +44,7 @@ const steps = [
   },
   {
     title: 'A read-out you can act on',
-    desc: 'Outcomes come from participant surveys we agree with you up front, plus a wrap-up conversation. Not from app data: there is none to give you. You get an honest summary of what helped, what didn\'t, and whether to go further.',
+    desc: 'Outcomes come from participant surveys we agree with you up front, plus a wrap-up conversation. Not from app data: there is none to give you. You get an honest summary of what helped, what didn\'t, and whether to go further. If the answer is yes, the next step is volume access for your employees.',
   },
 ];
 
@@ -54,6 +54,7 @@ const youGet = [
   'A live kickoff session and a written guide for participants',
   'Participant surveys designed with you before the pilot starts',
   'A plain-language read-out at the end, with a recommendation',
+  'A per-seat quote for rolling it out, if the pilot earns it',
   'A direct line to the founder for the whole pilot',
 ];
 
@@ -62,7 +63,7 @@ const youDont = [
   'Any individual or aggregate data from the app, ever',
   'A medical or diagnostic product, or a claim to be one',
   'A custom build or an admin console',
-  'A multi-year contract before anyone has tried it',
+  'A free trial, or a multi-year contract before anyone has tried it',
 ];
 
 const privacy = [
@@ -81,6 +82,25 @@ const privacy = [
   {
     title: 'The same privacy policy as every other user',
     desc: 'Pilot participants are covered by the same policy as anyone who downloads the app. We do not create a separate data agreement that weakens it, and we will say no to a pilot that asks us to.',
+  },
+];
+
+const rollout = [
+  {
+    title: 'Volume access, one invoice',
+    desc: 'You buy access for a block of employees at a per-seat rate that comes down with volume. The organization pays once; nobody expenses an app. We sort out the mechanics with you depending on whether your people are on iPhone, Android, or both.',
+  },
+  {
+    title: 'Offer it to everyone',
+    desc: 'The best rollouts make the app available to the whole workforce, or to anyone who asks, not only to a named cohort. Someone who installs it out of curiosity looks exactly like someone who needs it, which is the point.',
+  },
+  {
+    title: 'Still the same app',
+    desc: 'Volume access changes who pays, not what the app is. No admin console, no roster, no reporting, and the same privacy policy as every other user.',
+  },
+  {
+    title: 'What you will know',
+    desc: 'How many seats you bought. Not who used them.',
   },
 ];
 
@@ -108,7 +128,11 @@ const faqs = [
   },
   {
     q: 'What does a pilot cost?',
-    a: 'It depends on cohort size and length. Tell us roughly what you have in mind and we will give you a number, not a sales process.',
+    a: 'Pilots are paid; they are not a free trial. The fee covers access for the cohort, the kickoff session, the surveys, and the read-out, and it depends on cohort size and length. Tell us roughly what you have in mind and we will give you a number, not a sales process.',
+  },
+  {
+    q: 'What happens after a pilot?',
+    a: 'If it worked, you buy access in volume for your employees at a per-seat rate that comes down with the number of seats, on one invoice to the organization. If it did not work, we say so, and you have lost a small pilot fee rather than a year of licenses.',
   },
   {
     q: 'Is Amplifly a medical or therapy product?',
@@ -141,7 +165,7 @@ const cohortSizes = ['Under 10', '10 to 25', '25 to 50', '50 to 100', 'More than
     eyebrow="Amplifly for employers"
     title="Neuroinclusion that starts with"
     accent="how each brain actually works."
-    lead="Amplifly gives neurodivergent employees a private tool for understanding their own patterns. We run pilots with employers who want to offer it. Your organization never sees anyone's data."
+    lead="Amplifly gives neurodivergent employees a private tool for understanding their own patterns. We run paid pilots with employers who want to offer it, and volume access for the ones that go further. Your organization never sees anyone's data."
   >
     <a class="btn btn--primary" href="#inquiry">Start a conversation <span class="arrow">→</span></a>
     <a class="btn btn--ghost" href="#pilot">How a pilot works</a>
@@ -259,11 +283,39 @@ const cohortSizes = ['Under 10', '10 to 25', '25 to 50', '50 to 100', 'More than
     </div>
   </section>
 
-  <!-- Who + FAQ -->
+  <!-- After the pilot -->
   <section class="band" data-theme="paper">
     <div class="wrap">
       <header class="sh">
         <div class="sh__num" aria-hidden="true">05</div>
+        <div>
+          <p class="eyebrow">After the pilot</p>
+          <h2 class="h2 sh__title wipe">If it works, <em>buy it for everyone.</em></h2>
+        </div>
+      </header>
+      <div class="split">
+        <div class="col-a-narrow faq-intro">
+          <p class="body">
+            A pilot ends with a decision. When the answer is yes, the next step is access for every
+            employee who wants it, bought in volume by the organization rather than one $2.99 purchase at
+            a time.
+          </p>
+          <p class="body" style="margin-top:16px">
+            <a class="link" href="#inquiry">Ask for a per-seat quote</a>
+          </p>
+        </div>
+        <ul class="claims col-b-wide">
+          {rollout.map(item => <li><strong>{item.title}</strong><span>{item.desc}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who + FAQ -->
+  <section class="band" data-theme="navy">
+    <div class="wrap">
+      <header class="sh">
+        <div class="sh__num" aria-hidden="true">06</div>
         <div>
           <p class="eyebrow">Who it's for, and common questions</p>
           <h2 class="h2 sh__title wipe">Built for the people <em>running the program.</em></h2>
@@ -346,7 +398,7 @@ const cohortSizes = ['Under 10', '10 to 25', '25 to 50', '50 to 100', 'More than
             </div>
             <div class="actions">
               <button class="btn btn--solid" type="submit" style="--ink:var(--deep-navy);--surface:var(--white)">Send <span class="arrow">→</span></button>
-              <p class="small" style="font-size:14px;max-width:34ch">We use this only to reply to you. No lists, no selling your email.</p>
+              <p class="small" style="font-size:14px;max-width:36ch">We'll reply, and may follow up about pilots and volume access. Never sold, never shared.</p>
             </div>
           </form>
         </div>

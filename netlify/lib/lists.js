@@ -1,6 +1,7 @@
-// Shared helpers for the two mailing lists the site collects:
-//   updates  — app updates and the Android release   (Supabase: beta_testers,      Resend: "Amplifly updates")
-//   wearable — the BioProxal wearable waitlist         (Supabase: wearable_waitlist, Resend: "BioProxal wearable waitlist")
+// Shared helpers for the lists the site collects:
+//   updates   — app updates and the Android release   (Supabase: beta_testers,         Resend: "Amplifly updates")
+//   wearable  — the BioProxal wearable waitlist        (Supabase: wearable_waitlist,    Resend: "BioProxal wearable waitlist")
+//   employers — workplace pilot inquiries              (Supabase: enterprise_inquiries, Resend: "Employer inquiries")
 // The lists are independent: joining one never adds you to the other unless you ask for both.
 
 const SUPABASE_URL = process.env.SUPABASE_URL || 'https://subymyoazfdkroxoaahs.supabase.co';
@@ -10,6 +11,7 @@ const RESEND_API_KEY = process.env.RESEND_API_KEY;
 const AUDIENCES = {
   updates: { name: 'Amplifly updates', env: 'RESEND_AUDIENCE_UPDATES' },
   wearable: { name: 'BioProxal wearable waitlist', env: 'RESEND_AUDIENCE_WEARABLE' },
+  employers: { name: 'Employer inquiries', env: 'RESEND_AUDIENCE_EMPLOYERS' },
 };
 
 function parseSignup(event) {
@@ -61,8 +63,9 @@ async function audienceId(list) {
   }
   let found = audienceCache.find(a => a.name === name);
   // Before the lists were split, every signup went into the account's first audience.
-  // Treat that one as the updates list unless it is the wearable waitlist.
-  if (!found && list === 'updates') found = audienceCache.find(a => a.name !== AUDIENCES.wearable.name);
+  // Treat that one as the updates list unless it is one of the other named lists.
+  const named = Object.values(AUDIENCES).map(a => a.name);
+  if (!found && list === 'updates') found = audienceCache.find(a => !named.includes(a.name));
   if (found) return found.id;
   const created = await fetch('https://api.resend.com/audiences', { method: 'POST', headers, body: JSON.stringify({ name }) });
   const data = await created.json();

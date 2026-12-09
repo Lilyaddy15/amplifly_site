@@ -1,7 +1,8 @@
 // Employer / workplace pilot inquiries from /enterprise/.
-// Not a mailing list: each inquiry is stored in Supabase (enterprise_inquiries), forwarded to
-// hello@amplifly.me so it can be answered by reply, and acknowledged to the sender.
-const { supabaseInsert, resendSend, escapeHtml, emailShell, p } = require('../lib/lists');
+// Each inquiry is stored in Supabase (enterprise_inquiries), added to the "Employer inquiries"
+// Resend audience for follow-up about pilots and volume access, forwarded to hello@amplifly.me so
+// it can be answered by reply, and acknowledged to the sender.
+const { supabaseInsert, resendAddContact, resendSend, escapeHtml, emailShell, p } = require('../lib/lists');
 
 const INBOX = 'hello@amplifly.me';
 const THANKS = '/enterprise-thanks';
@@ -38,7 +39,9 @@ exports.handler = async (event) => {
     return { statusCode: 302, headers: { Location: THANKS }, body: '' };
   }
 
+  const firstName = inquiry.name ? inquiry.name.split(' ')[0] : null;
   await supabaseInsert('enterprise_inquiries', { ...inquiry, ...meta });
+  await resendAddContact('employers', inquiry.email, firstName);
 
   // Forward to the inbox, with reply-to set so answering the email answers the person.
   const rows = [
@@ -62,7 +65,7 @@ exports.handler = async (event) => {
       title: escapeHtml(inquiry.organization),
       intro: `From the employer page on amplifly.me.`,
       body: `<table cellpadding="0" cellspacing="0" style="margin:0 0 20px">${rows}</table>${message}`,
-      next: ['Reply to this email to answer them directly.', 'The inquiry is also stored in Supabase (enterprise_inquiries).'],
+      next: ['Reply to this email to answer them directly.', 'The inquiry is stored in Supabase (enterprise_inquiries) and the contact is in the "Employer inquiries" audience on Resend.'],
     }),
     { replyTo: inquiry.email },
   );
@@ -75,11 +78,12 @@ exports.handler = async (event) => {
       eyebrow: 'Amplifly for employers',
       title: 'Got it.',
       intro: "We'll be in touch within two business days.",
-      body: p(inquiry.name ? `Hi ${escapeHtml(inquiry.name.split(' ')[0])},` : 'Hi there,')
+      body: p(firstName ? `Hi ${escapeHtml(firstName)},` : 'Hi there,')
         + p(`Thanks for telling us about ${escapeHtml(inquiry.organization)}. A person, not a sequence, will reply with a straight answer about whether a pilot makes sense and what it would involve.`)
         + p('Until then, <a href="https://amplifly.me/about/" style="color:#6093D4;text-decoration:none;font-weight:600;">the About page</a> explains what each part of the app is and where people\'s data lives.'),
       next: [
         'We reply within two business days.',
+        'Pilots are paid and scoped to your program. If one goes well, the next step is volume access for your employees.',
         'Pilots run on the same app anyone can download, with the same privacy: your organization never sees anyone\'s data.',
         'Anything to add in the meantime? Just reply to this email.',
       ],
