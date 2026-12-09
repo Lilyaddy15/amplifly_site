@@ -5,7 +5,7 @@ create table if not exists public.enterprise_inquiries (
   id            uuid primary key default gen_random_uuid(),
   name          text check (char_length(name) <= 200),
   email         text not null check (char_length(email) between 3 and 320),
-  organisation  text not null check (char_length(organisation) <= 200),
+  organization  text not null check (char_length(organization) <= 200),
   role          text check (char_length(role) <= 200),
   cohort_size   text check (char_length(cohort_size) <= 50),
   message       text check (char_length(message) <= 4000),
@@ -21,3 +21,7 @@ comment on table public.enterprise_inquiries is 'Workplace pilot inquiries from 
 alter table public.enterprise_inquiries enable row level security;
 drop policy if exists allow_public_insert on public.enterprise_inquiries;
 create policy allow_public_insert on public.enterprise_inquiries for insert to anon, authenticated with check (true);
+
+-- The column was first created as "organisation" and renamed to US spelling the same day
+-- (applied to amplifly-prod as migration "enterprise_inquiries_us_spelling").
+-- alter table public.enterprise_inquiries rename column organisation to organization;
