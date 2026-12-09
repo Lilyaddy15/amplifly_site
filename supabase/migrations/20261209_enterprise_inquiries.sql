@@ -8,6 +8,7 @@ create table if not exists public.enterprise_inquiries (
   organization  text not null check (char_length(organization) <= 200),
   role          text check (char_length(role) <= 200),
   cohort_size   text check (char_length(cohort_size) <= 50),
+  interest      text check (char_length(interest) <= 50),   -- app alone / app plus wearable / not sure
   message       text check (char_length(message) <= 4000),
   ip            text,
   user_agent    text,
@@ -25,3 +26,7 @@ create policy allow_public_insert on public.enterprise_inquiries for insert to a
 -- The column was first created as "organisation" and renamed to US spelling the same day
 -- (applied to amplifly-prod as migration "enterprise_inquiries_us_spelling").
 -- alter table public.enterprise_inquiries rename column organisation to organization;
+
+-- "interest" (app alone vs app plus wearable) was added later the same day
+-- (applied to amplifly-prod as migration "enterprise_inquiries_interest").
+-- alter table public.enterprise_inquiries add column interest text check (char_length(interest) <= 50);

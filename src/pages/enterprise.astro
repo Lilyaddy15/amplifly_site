@@ -6,9 +6,9 @@ import { APP_STORE_NAME } from '../consts';
 import { webPage, breadcrumbs, faqPage } from '../lib/schema';
 
 const description =
-  'Amplifly runs paid workplace pilots with employers who have neurodivergent inclusion programs, and volume access for the ones that go further. ' +
-  'Neurodivergent employees get a private tool for understanding their own brain; your organization never sees anyone\'s data. ' +
-  'How a pilot works, what it includes, what comes after, and how to start one.';
+  'Neurodivergent employees do their best work in flow. Amplifly gives them a private tool for finding it on purpose, and gives the company more of the work only they can do. ' +
+  'Paid workplace pilots for neurodivergent inclusion programs, app alone or app plus the BioProxal wearable, and volume access for the ones that go further. ' +
+  'Your organization never sees anyone\'s data.';
 
 const why = [
   {
@@ -22,6 +22,42 @@ const why = [
   {
     title: 'Self-knowledge is the accommodation',
     desc: 'The most useful thing an employee can bring to a conversation with their manager is a clear account of when they do their best work and what gets in the way. Amplifly builds that account from their own check-ins and sessions, in their own words. Sharing it is their call.',
+  },
+];
+
+const business = [
+  {
+    title: 'Flow is where the output is',
+    desc: 'A neurodivergent employee in flow can do in a morning what takes a week of pushing through. That is not a motivational claim; it is what hyperfocus is. The difference between a strong quarter and a weak one is often how many of those mornings they got.',
+  },
+  {
+    title: 'Most of it is lost to not knowing',
+    desc: 'People fight their brain on the wrong days and spend their sharpest hours on email. Amplifly turns that into a pattern they can see: when they flow, which brain state produces their best work, what gets them in, and what pulls them out.',
+  },
+  {
+    title: 'Self-knowledge compounds',
+    desc: 'Someone who knows they are Sharp at nine and Foggy at three books deep work and meetings accordingly. Their manager gets a clearer ask instead of a vague one. The team gets the version of them you hired.',
+  },
+  {
+    title: 'Retention is the quiet number',
+    desc: 'Neurodivergent employees rarely leave because of the work. They leave because of the cost of masking through it. A tool that lowers the cost of working as themselves is a retention tool, and replacing a senior person costs far more than a seat.',
+  },
+];
+
+const configs = [
+  {
+    status: 'Live today',
+    name: `${APP_STORE_NAME}, app alone`,
+    live: true,
+    desc: 'Everything on this page with no hardware: brain check-ins, conditions that learn, the Focus timer, flow logging, and the operating manual. Runs on iPhone and Android. Every pilot today runs this way.',
+    points: ['Nothing to ship, issue, or return', 'Works the day the cohort is invited', 'Per-seat pricing only'],
+  },
+  {
+    status: 'In development',
+    name: 'App plus the BioProxal wearable',
+    live: false,
+    desc: 'An optional wrist-worn optical sensor, built by BioProxal specifically for Amplifly, that computes a flow score, heart rate, and HRV on the device and sends only finished numbers to the app. It adds a live signal to the same loop, so people learn to recognize flow as it happens instead of only in hindsight.',
+    points: ['Not in the current release; no release date yet', 'Pilots can be scoped to add it when it ships', 'Hardware priced separately from seats'],
   },
 ];
 
@@ -40,7 +76,7 @@ const steps = [
   },
   {
     title: 'They use the same app as everyone else',
-    desc: `${APP_STORE_NAME} from the App Store or Google Play, with the same account and the same privacy as any other user. There is no enterprise build, no admin console, no roster. That is deliberate.`,
+    desc: `${APP_STORE_NAME} from the App Store or Google Play, with the same account and the same privacy as any other user. There is no enterprise build, no admin console, no roster. That is deliberate. Pilots today run on the app alone; see the two configurations below.`,
   },
   {
     title: 'A read-out you can act on',
@@ -143,12 +179,13 @@ const faqs = [
     a: 'No. Nobody is asked to disclose anything to join a pilot, and the app does not ask for a diagnosis. People can choose from fifteen neurodivergent profiles inside the app, including "Other / Prefer not to say", and that choice stays on their own account.',
   },
   {
-    q: 'What about the BioProxal wearable?',
-    a: 'It is in development and not part of the app you can download today, so it is not part of a pilot either. Pilots run on the software-only release.',
+    q: 'Can we pilot the app with the BioProxal wearable?',
+    a: 'Not yet. The wearable is in development and is not part of the app you can download today, so every pilot today runs on the app alone. If you want a wearable-inclusive pilot or rollout, say so on the form and we will scope it for when the wearable ships, with hardware priced separately from seats. We will not sell you a date we do not have.',
   },
 ];
 
 const cohortSizes = ['Under 10', '10 to 25', '25 to 50', '50 to 100', 'More than 100', 'Not sure yet'];
+const interests = ['App alone', 'App plus the wearable, when it ships', 'Not sure yet'];
 ---
 
 <Layout
@@ -163,12 +200,12 @@ const cohortSizes = ['Under 10', '10 to 25', '25 to 50', '50 to 100', 'More than
 >
   <PageHead
     eyebrow="Amplifly for employers"
-    title="Neuroinclusion that starts with"
-    accent="how each brain actually works."
-    lead="Amplifly gives neurodivergent employees a private tool for understanding their own patterns. We run paid pilots with employers who want to offer it, and volume access for the ones that go further. Your organization never sees anyone's data."
+    title="Their best work happens in flow."
+    accent="Help them find it on purpose."
+    lead="Amplifly gives neurodivergent employees a private tool for understanding when their brain works, what gets it there, and what pulls it out. We run paid pilots with employers who want to offer it, app alone or app plus wearable, and volume access for the ones that go further. Your organization never sees anyone's data."
   >
     <a class="btn btn--primary" href="#inquiry">Start a conversation <span class="arrow">→</span></a>
-    <a class="btn btn--ghost" href="#pilot">How a pilot works</a>
+    <a class="btn btn--ghost" href="#case">Why it pays</a>
   </PageHead>
 
   <!-- Why -->
@@ -199,11 +236,39 @@ const cohortSizes = ['Under 10', '10 to 25', '25 to 50', '50 to 100', 'More than
     </div>
   </section>
 
-  <!-- Pilot -->
-  <section class="band" data-theme="navy" id="pilot">
+  <!-- Business case -->
+  <section class="band" data-theme="navy" id="case">
     <div class="wrap">
       <header class="sh">
         <div class="sh__num" aria-hidden="true">02</div>
+        <div>
+          <p class="eyebrow">What the company gets</p>
+          <h2 class="h2 sh__title wipe">Flow is where the work gets done. <em>Most people find it by accident.</em></h2>
+        </div>
+      </header>
+      <div class="split">
+        <div class="col-a-narrow faq-intro">
+          <p class="body">
+            Inclusion is the right thing to do. It is also the practical thing: the people you hired for
+            how differently they think do their most valuable work in a state most workplaces leave to
+            chance. Amplifly makes that state something they can find, protect, and ask for.
+          </p>
+          <p class="body" style="margin-top:16px">
+            <a class="link" href="/#manual">What the operating manual shows</a>
+          </p>
+        </div>
+        <ul class="claims col-b-wide">
+          {business.map(item => <li><strong>{item.title}</strong><span>{item.desc}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pilot -->
+  <section class="band" data-theme="paper" id="pilot">
+    <div class="wrap">
+      <header class="sh">
+        <div class="sh__num" aria-hidden="true">03</div>
         <div>
           <p class="eyebrow">How a pilot works</p>
           <h2 class="h2 sh__title wipe">Five steps. <em>Eight to twelve weeks.</em></h2>
@@ -224,11 +289,42 @@ const cohortSizes = ['Under 10', '10 to 25', '25 to 50', '50 to 100', 'More than
     </div>
   </section>
 
+  <!-- Configurations -->
+  <section class="band" data-theme="navy" id="configurations">
+    <div class="wrap">
+      <header class="sh">
+        <div class="sh__num" aria-hidden="true">04</div>
+        <div>
+          <p class="eyebrow">Two configurations</p>
+          <h2 class="h2 sh__title wipe">App alone, <em>or app plus wearable.</em></h2>
+        </div>
+      </header>
+      <div class="versions">
+        {configs.map(c => (
+          <div class="version" style={`border-top-color:${c.live ? 'var(--accent)' : 'var(--line-strong)'}`}>
+            <p class={c.live ? 'status' : 'status status--dev'}><i></i>{c.status}</p>
+            <h3>{c.name}</h3>
+            <p class="body">{c.desc}</p>
+            <ul class="checks">
+              {c.points.map(pt => (
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>{pt}</span></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p class="small" style="margin-top:32px;max-width:60ch">
+        The wearable will be optional in every configuration, and it keeps the same rule as the app: readings
+        are computed on the device, and the employer never sees them. <a class="link" href="/#wearable">How it's built</a>
+      </p>
+    </div>
+  </section>
+
   <!-- Get / don't get -->
   <section class="band" data-theme="paper">
     <div class="wrap">
       <header class="sh">
-        <div class="sh__num" aria-hidden="true">03</div>
+        <div class="sh__num" aria-hidden="true">05</div>
         <div>
           <p class="eyebrow">What's included</p>
           <h2 class="h2 sh__title wipe">What you get, <em>and what you don't.</em></h2>
@@ -259,7 +355,7 @@ const cohortSizes = ['Under 10', '10 to 25', '25 to 50', '50 to 100', 'More than
   <section class="band" data-theme="navy">
     <div class="wrap">
       <header class="sh">
-        <div class="sh__num" aria-hidden="true">04</div>
+        <div class="sh__num" aria-hidden="true">06</div>
         <div>
           <p class="eyebrow">Privacy, for employers</p>
           <h2 class="h2 sh__title wipe">People only use a tool like this if <em>nobody is watching.</em></h2>
@@ -287,7 +383,7 @@ const cohortSizes = ['Under 10', '10 to 25', '25 to 50', '50 to 100', 'More than
   <section class="band" data-theme="paper">
     <div class="wrap">
       <header class="sh">
-        <div class="sh__num" aria-hidden="true">05</div>
+        <div class="sh__num" aria-hidden="true">07</div>
         <div>
           <p class="eyebrow">After the pilot</p>
           <h2 class="h2 sh__title wipe">If it works, <em>buy it for everyone.</em></h2>
@@ -315,7 +411,7 @@ const cohortSizes = ['Under 10', '10 to 25', '25 to 50', '50 to 100', 'More than
   <section class="band" data-theme="navy">
     <div class="wrap">
       <header class="sh">
-        <div class="sh__num" aria-hidden="true">06</div>
+        <div class="sh__num" aria-hidden="true">08</div>
         <div>
           <p class="eyebrow">Who it's for, and common questions</p>
           <h2 class="h2 sh__title wipe">Built for the people <em>running the program.</em></h2>
@@ -381,12 +477,21 @@ const cohortSizes = ['Under 10', '10 to 25', '25 to 50', '50 to 100', 'More than
                 <label for="ent-role">Your role (optional)</label>
               </div>
             </div>
-            <div class="field field--static field--select">
-              <select id="ent-size" name="cohort_size">
-                <option value="">Choose one</option>
-                {cohortSizes.map(s => <option value={s}>{s}</option>)}
-              </select>
-              <label for="ent-size">Likely cohort size (optional)</label>
+            <div class="field-row">
+              <div class="field field--static field--select">
+                <select id="ent-size" name="cohort_size">
+                  <option value="">Choose one</option>
+                  {cohortSizes.map(s => <option value={s}>{s}</option>)}
+                </select>
+                <label for="ent-size">Cohort size (optional)</label>
+              </div>
+              <div class="field field--static field--select">
+                <select id="ent-interest" name="interest">
+                  <option value="">Choose one</option>
+                  {interests.map(s => <option value={s}>{s}</option>)}
+                </select>
+                <label for="ent-interest">Interested in (optional)</label>
+              </div>
             </div>
             <div class="field">
               <textarea id="ent-message" name="message" rows="4" placeholder="What you're hoping to do"></textarea>

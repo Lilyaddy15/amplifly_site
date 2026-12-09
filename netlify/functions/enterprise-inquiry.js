@@ -27,6 +27,7 @@ exports.handler = async (event) => {
     organization: clip(params.get('organization'), 200),
     role: clip(params.get('role'), 200),
     cohort_size: clip(params.get('cohort_size'), 50),
+    interest: clip(params.get('interest'), 50),
     message: clip(params.get('message'), 4000),
   };
   const meta = {
@@ -50,6 +51,7 @@ exports.handler = async (event) => {
     ['Organization', inquiry.organization],
     ['Role', inquiry.role],
     ['Cohort size', inquiry.cohort_size],
+    ['Interested in', inquiry.interest],
   ]
     .filter(([, v]) => v)
     .map(([k, v]) => `<tr><td style="padding:6px 16px 6px 0;color:#6093D4;font-size:13px;text-transform:uppercase;letter-spacing:.1em;vertical-align:top;white-space:nowrap">${k}</td><td style="padding:6px 0;color:#ffffff;font-size:16px">${escapeHtml(v)}</td></tr>`)
