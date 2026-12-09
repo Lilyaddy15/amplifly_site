@@ -1,0 +1,358 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Footer from '../components/Footer.astro';
+import PageHead from '../components/PageHead.astro';
+import { APP_STORE_NAME } from '../consts';
+import { webPage, breadcrumbs, faqPage } from '../lib/schema';
+
+const description =
+  'Amplifly runs workplace pilots with employers who have neurodivergent inclusion programs. ' +
+  'Neurodivergent employees get a private tool for understanding their own brain; your organisation never sees anyone\'s data. ' +
+  'How a pilot works, what you get, and how to start one.';
+
+const why = [
+  {
+    title: 'Hiring is the easy half',
+    desc: 'Most neuroinclusion programs are good at the front door: adjusted interviews, clear job descriptions, a named contact. The harder half is the ordinary Tuesday, when someone who was brilliant last week can\'t start a task today and has no language for why.',
+  },
+  {
+    title: 'Generic wellbeing tools miss ND brains',
+    desc: 'Meditation apps and productivity suites assume a brain that works the same every day. Neurodivergent brains don\'t. A tool that treats every morning as a blank slate teaches people that the problem is them.',
+  },
+  {
+    title: 'Self-knowledge is the accommodation',
+    desc: 'The most useful thing an employee can bring to a conversation with their manager is a clear account of when they do their best work and what gets in the way. Amplifly builds that account from their own check-ins and sessions, in their own words. Sharing it is their call.',
+  },
+];
+
+const steps = [
+  {
+    title: 'Scope it with us',
+    desc: 'Who the pilot is for, how many people (most cohorts are 10 to 50), how long (usually 8 to 12 weeks), and what a good result would look like for your program. One call, then a one-page plan.',
+  },
+  {
+    title: 'Participants opt in',
+    desc: 'The invitation goes out through your inclusion program or employee resource group. Nobody is enrolled by a manager, and nobody is asked to disclose anything to join. Access is covered for the pilot, so participants pay nothing.',
+  },
+  {
+    title: 'A kickoff for the cohort',
+    desc: 'A live session with the founder on how the five brain states, conditions, and the operating manual work, plus a short written guide people can come back to. Questions welcome throughout the pilot.',
+  },
+  {
+    title: 'They use the same app as everyone else',
+    desc: `${APP_STORE_NAME} from the App Store or Google Play, with the same account and the same privacy as any other user. There is no enterprise build, no admin console, no roster. That is deliberate.`,
+  },
+  {
+    title: 'A read-out you can act on',
+    desc: 'Outcomes come from participant surveys we agree with you up front, plus a wrap-up conversation. Not from app data: there is none to give you. You get an honest summary of what helped, what didn\'t, and whether to go further.',
+  },
+];
+
+const youGet = [
+  'A pilot plan scoped to your program, not a generic rollout',
+  'Pilot-cohort access so nobody has to expense an app',
+  'A live kickoff session and a written guide for participants',
+  'Participant surveys designed with you before the pilot starts',
+  'A plain-language read-out at the end, with a recommendation',
+  'A direct line to the founder for the whole pilot',
+];
+
+const youDont = [
+  'A dashboard of your employees\' brain states or focus',
+  'Any individual or aggregate data from the app, ever',
+  'A medical or diagnostic product, or a claim to be one',
+  'A custom build or an admin console',
+  'A multi-year contract before anyone has tried it',
+];
+
+const privacy = [
+  {
+    title: 'Your organisation never sees anyone\'s data',
+    desc: 'Check-ins, sessions, and the operating manual belong to the person who logged them. They sync to that person\'s own account and nowhere else. There is no employer view, because there is nothing in the system that could provide one.',
+  },
+  {
+    title: 'Participation is invisible to managers',
+    desc: 'Nobody can tell from the outside who installed the app or how often they use it. If an employee wants to bring their manual into a conversation with their manager, that is their choice, on their terms.',
+  },
+  {
+    title: 'Every algorithm runs on the phone',
+    desc: 'The recommender and the flow forecast are code inside the app. Nothing is sent anywhere to be scored. There are no analytics, crash-reporting, or advertising SDKs, so there is no usage data for us to hand over either.',
+  },
+  {
+    title: 'The same privacy policy as every other user',
+    desc: 'Pilot participants are covered by the same policy as anyone who downloads the app. We do not create a separate data agreement that weakens it, and we will say no to a pilot that asks us to.',
+  },
+];
+
+const roles = [
+  'Neuroinclusion program leads',
+  'Neurodiversity ERG chairs',
+  'DEI and accessibility teams',
+  'HR and people operations',
+  'Learning and development',
+  'Occupational health',
+];
+
+const faqs = [
+  {
+    q: 'Is there an enterprise version of the app?',
+    a: `No. Pilot participants use ${APP_STORE_NAME}, the same app anyone can download from the App Store or Google Play, with the same account and the same privacy. What we add is the pilot structure around it: scoping, a kickoff, surveys, and a read-out.`,
+  },
+  {
+    q: 'How do participants get access?',
+    a: 'We arrange access for your cohort so that participants pay nothing and nobody has to expense a $2.99 app. The mechanics depend on whether your people are on iPhone, Android, or both; we sort that out with you during scoping.',
+  },
+  {
+    q: 'Can we see how many people are using it, or how?',
+    a: 'No. The app has no analytics, so neither you nor we can see who is using it or how often. Pilot outcomes come from surveys participants choose to answer, agreed with you before the pilot starts.',
+  },
+  {
+    q: 'What does a pilot cost?',
+    a: 'It depends on cohort size and length. Tell us roughly what you have in mind and we will give you a number, not a sales process.',
+  },
+  {
+    q: 'Is Amplifly a medical or therapy product?',
+    a: 'No. Amplifly is a self-understanding and focus tool. It does not diagnose, treat, or replace therapy, occupational health, or formal workplace accommodations. It can make conversations about accommodations more concrete.',
+  },
+  {
+    q: 'Do participants need to disclose a diagnosis?',
+    a: 'No. Nobody is asked to disclose anything to join a pilot, and the app does not ask for a diagnosis. People can choose from fifteen neurodivergent profiles inside the app, including "Other / Prefer not to say", and that choice stays on their own account.',
+  },
+  {
+    q: 'What about the BioProxal wearable?',
+    a: 'It is in development and not part of the app you can download today, so it is not part of a pilot either. Pilots run on the software-only release.',
+  },
+];
+
+const cohortSizes = ['Under 10', '10 to 25', '25 to 50', '50 to 100', 'More than 100', 'Not sure yet'];
+---
+
+<Layout
+  title="Amplifly for employers"
+  description={description}
+  keywords="neurodiversity at work, neuroinclusion program, neurodivergent employees, workplace pilot, ADHD at work, autism at work, employee resource group, Amplifly"
+  jsonLd={[
+    webPage({ path: '/enterprise/', name: 'Amplifly for employers', description }),
+    breadcrumbs([['Enterprise', '/enterprise/']]),
+    faqPage(faqs, '/enterprise/'),
+  ]}
+>
+  <PageHead
+    eyebrow="Amplifly for employers"
+    title="Neuroinclusion that starts with"
+    accent="how each brain actually works."
+    lead="Amplifly gives neurodivergent employees a private tool for understanding their own patterns. We run pilots with employers who want to offer it. Your organisation never sees anyone's data."
+  >
+    <a class="btn btn--primary" href="#inquiry">Start a conversation <span class="arrow">→</span></a>
+    <a class="btn btn--ghost" href="#pilot">How a pilot works</a>
+  </PageHead>
+
+  <!-- Why -->
+  <section class="band" data-theme="paper">
+    <div class="wrap">
+      <header class="sh">
+        <div class="sh__num" aria-hidden="true">01</div>
+        <div>
+          <p class="eyebrow">Why employers come to us</p>
+          <h2 class="h2 sh__title wipe">The accommodation most ND employees need is <em>self-knowledge.</em></h2>
+        </div>
+      </header>
+      <div class="split">
+        <div class="col-a-narrow faq-intro">
+          <p class="body">
+            Somewhere between 15 and 20 percent of people are neurodivergent. Most of them are already on
+            your payroll, and most of them have spent years working around tools that were not built for
+            them. Amplifly was built by one of them.
+          </p>
+          <p class="body" style="margin-top:16px">
+            <a class="link" href="/about/">Who's behind it</a>
+          </p>
+        </div>
+        <ol class="principles col-b-wide">
+          {why.map(item => <li><div><h3>{item.title}</h3></div><p>{item.desc}</p></li>)}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pilot -->
+  <section class="band" data-theme="navy" id="pilot">
+    <div class="wrap">
+      <header class="sh">
+        <div class="sh__num" aria-hidden="true">02</div>
+        <div>
+          <p class="eyebrow">How a pilot works</p>
+          <h2 class="h2 sh__title wipe">Five steps. <em>Eight to twelve weeks.</em></h2>
+        </div>
+      </header>
+      <div class="split">
+        <div class="col-a-narrow faq-intro">
+          <p class="body">
+            A pilot is small on purpose: one cohort, one program, one honest answer about whether this
+            helps your people. If it does, we talk about what comes next. If it doesn't, you will hear
+            that from us too.
+          </p>
+        </div>
+        <ol class="principles col-b-wide">
+          {steps.map(item => <li><div><h3>{item.title}</h3></div><p>{item.desc}</p></li>)}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Get / don't get -->
+  <section class="band" data-theme="paper">
+    <div class="wrap">
+      <header class="sh">
+        <div class="sh__num" aria-hidden="true">03</div>
+        <div>
+          <p class="eyebrow">What's included</p>
+          <h2 class="h2 sh__title wipe">What you get, <em>and what you don't.</em></h2>
+        </div>
+      </header>
+      <div class="versions">
+        <div class="version" style="border-top-color:var(--accent)">
+          <p class="status"><i></i>You get</p>
+          <ul class="checks">
+            {youGet.map(item => (
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>{item}</span></li>
+            ))}
+          </ul>
+        </div>
+        <div class="version" style="border-top-color:var(--line-strong)">
+          <p class="status status--dev"><i></i>You don't get</p>
+          <ul class="checks checks--no">
+            {youDont.map(item => (
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>{item}</span></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy -->
+  <section class="band" data-theme="navy">
+    <div class="wrap">
+      <header class="sh">
+        <div class="sh__num" aria-hidden="true">04</div>
+        <div>
+          <p class="eyebrow">Privacy, for employers</p>
+          <h2 class="h2 sh__title wipe">People only use a tool like this if <em>nobody is watching.</em></h2>
+        </div>
+      </header>
+      <div class="split">
+        <div class="col-a-narrow faq-intro">
+          <p class="body">
+            Neurodivergent employees are rightly cautious about anything their employer hands them that
+            asks how their brain is doing. The reason Amplifly works in a workplace is the same reason you
+            can't get a report from it.
+          </p>
+          <p class="body" style="margin-top:16px">
+            <a class="link" href="/privacy-policy/">Read the privacy policy</a>
+          </p>
+        </div>
+        <ul class="claims col-b-wide">
+          {privacy.map(item => <li><strong>{item.title}</strong><span>{item.desc}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who + FAQ -->
+  <section class="band" data-theme="paper">
+    <div class="wrap">
+      <header class="sh">
+        <div class="sh__num" aria-hidden="true">05</div>
+        <div>
+          <p class="eyebrow">Who it's for, and common questions</p>
+          <h2 class="h2 sh__title wipe">Built for the people <em>running the program.</em></h2>
+        </div>
+      </header>
+      <div class="split">
+        <div class="col-a-narrow faq-intro">
+          <p class="body">We usually hear from one of these teams first:</p>
+          <ul class="chips profiles" style="margin-top:16px">
+            {roles.map(r => <li class="chip">{r}</li>)}
+          </ul>
+          <p class="small" style="margin-top:24px;max-width:40ch">
+            Not on the list but think this fits? Ask anyway.
+          </p>
+        </div>
+        <div class="faq col-b-wide">
+          {faqs.map(f => (
+            <details>
+              <summary>{f.q}<i></i></summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inquiry -->
+  <section class="band" data-theme="blue" id="inquiry">
+    <div class="wrap">
+      <div class="split">
+        <div class="col-a-narrow">
+          <p class="eyebrow">Start a conversation</p>
+          <h2 class="display wipe" style="margin-top:16px;font-size:clamp(40px,5.6vw,68px)">Tell us about your program.</h2>
+          <p class="lead" style="margin-top:24px">
+            A few lines is plenty. We reply within two business days, from a person, with a straight answer
+            about whether a pilot makes sense.
+          </p>
+          <p class="body" style="margin-top:24px">
+            Prefer email? <a class="link" href="mailto:hello@amplifly.me?subject=Workplace%20pilot">hello@amplifly.me</a>
+          </p>
+        </div>
+
+        <div class="col-b-wide">
+          <form class="signup" method="POST" action="/.netlify/functions/enterprise-inquiry">
+            <div class="field-row">
+              <div class="field">
+                <input type="text" id="ent-name" name="name" required placeholder="Your name" autocomplete="name" />
+                <label for="ent-name">Your name</label>
+              </div>
+              <div class="field">
+                <input type="email" id="ent-email" name="email" required placeholder="you@company.com" autocomplete="email" />
+                <label for="ent-email">Work email</label>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <input type="text" id="ent-org" name="organisation" required placeholder="Organisation" autocomplete="organization" />
+                <label for="ent-org">Organisation</label>
+              </div>
+              <div class="field">
+                <input type="text" id="ent-role" name="role" placeholder="Your role" autocomplete="organization-title" />
+                <label for="ent-role">Your role (optional)</label>
+              </div>
+            </div>
+            <div class="field field--static field--select">
+              <select id="ent-size" name="cohort_size">
+                <option value="">Choose one</option>
+                {cohortSizes.map(s => <option value={s}>{s}</option>)}
+              </select>
+              <label for="ent-size">Likely cohort size (optional)</label>
+            </div>
+            <div class="field">
+              <textarea id="ent-message" name="message" rows="4" placeholder="What you're hoping to do"></textarea>
+              <label for="ent-message">What you're hoping to do (optional)</label>
+            </div>
+            <div class="hp" aria-hidden="true">
+              <label for="ent-website">Leave this field empty</label>
+              <input type="text" id="ent-website" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+            <div class="actions">
+              <button class="btn btn--solid" type="submit" style="--ink:var(--deep-navy);--surface:var(--white)">Send <span class="arrow">→</span></button>
+              <p class="small" style="font-size:14px;max-width:34ch">We use this only to reply to you. No lists, no selling your email.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>

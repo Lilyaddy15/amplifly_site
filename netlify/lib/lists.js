@@ -87,13 +87,13 @@ async function resendAddContact(list, email, firstName) {
   }
 }
 
-async function resendSend(to, subject, html) {
+async function resendSend(to, subject, html, { replyTo } = {}) {
   if (!RESEND_API_KEY) return;
   try {
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: 'Amplifly <hello@amplifly.me>', to: [to], subject, html }),
+      body: JSON.stringify({ from: 'Amplifly <hello@amplifly.me>', to: [to], subject, html, ...(replyTo ? { reply_to: replyTo } : {}) }),
     });
     if (!res.ok) console.error('Resend email error:', res.status, await res.text());
   } catch (err) {
@@ -189,4 +189,4 @@ function wearableEmail(firstName) {
   });
 }
 
-module.exports = { parseSignup, supabaseInsert, resendAddContact, resendSend, updatesEmail, wearableEmail };
+module.exports = { parseSignup, supabaseInsert, resendAddContact, resendSend, updatesEmail, wearableEmail, escapeHtml, emailShell, p };

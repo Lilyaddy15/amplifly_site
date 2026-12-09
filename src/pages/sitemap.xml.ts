@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 
 // Public, indexable pages only. Thank-you pages and 404 are noindex and deliberately left out.
 // lastmod is omitted on purpose: a wrong or always-changing date is worse than none.
-const PAGES = ['/', '/about/', '/support/', '/privacy-policy/', '/terms-of-service/'];
+const PAGES = ['/', '/about/', '/enterprise/', '/support/', '/privacy-policy/', '/terms-of-service/'];
 
 export const GET: APIRoute = ({ site }) => {
   const origin = (site ?? new URL('https://amplifly.me')).origin;

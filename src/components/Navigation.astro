@@ -9,6 +9,7 @@ const links = [
   { href: '/#wearable', label: 'Wearable' },
   { href: '/#privacy', label: 'Privacy' },
   { href: '/about/', label: 'About' },
+  { href: '/enterprise/', label: 'Enterprise' },
 ];
 ---
 <header class="nav">
@@ -68,7 +69,8 @@ const links = [
     pip.style.width = a.offsetWidth + 'px';
     pip.style.opacity = '1';
   };
-  if (location.pathname.replace(/\/$/, '') === '/about') place(anchors.find(a => a.getAttribute('href') === '/about/'));
+  const here = location.pathname.replace(/\/$/, '') + '/';
+  if (here !== '/') place(anchors.find(a => !a.dataset.section && a.getAttribute('href') === here));
   const sections = anchors
     .map(a => ({ a, el: a.dataset.section ? document.getElementById(a.dataset.section) : null }))
     .filter((x): x is { a: HTMLAnchorElement; el: HTMLElement } => !!x.el);

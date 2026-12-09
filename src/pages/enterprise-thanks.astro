@@ -1,0 +1,34 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Footer from '../components/Footer.astro';
+import { STATES, glyph } from '../lib/states';
+---
+
+<Layout title="Thanks, we'll be in touch" description="Thanks for getting in touch about an Amplifly workplace pilot." noindex>
+  <section class="band ty" data-theme="navy">
+    <div class="wrap">
+      <div class="ty__glyphs" aria-hidden="true">
+        {STATES.map(s => <Fragment set:html={glyph(s.id, 40)} />)}
+      </div>
+      <p class="eyebrow">Amplifly for employers</p>
+      <h1 class="display" style="margin-top:16px">Got it. <em>We'll be in touch.</em></h1>
+      <p class="lead" style="margin-top:24px;max-width:44ch">
+        Thanks for telling us about your program. A person will reply within two business days with a
+        straight answer about whether a pilot makes sense, and what it would involve.
+      </p>
+      <p class="body" style="margin-top:32px;max-width:52ch">
+        In the meantime, the <a class="link" href="/about/">About page</a> explains what each part of the
+        app is and where people's data lives, and the <a class="link" href="/privacy-policy/">privacy policy</a>
+        is the formal version.
+      </p>
+      <div class="actions" style="margin-top:32px">
+        <a class="btn btn--primary" href="/enterprise/">Back to the employer page</a>
+        <a class="btn btn--ghost" href="/">Back to Amplifly</a>
+      </div>
+      <p class="small" style="margin-top:40px;max-width:52ch">
+        Something to add? Email <a class="link" href="mailto:hello@amplifly.me?subject=Workplace%20pilot">hello@amplifly.me</a>.
+      </p>
+    </div>
+  </section>
+  <Footer />
+</Layout>

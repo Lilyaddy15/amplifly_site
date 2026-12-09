@@ -42,6 +42,7 @@
 
 - [Home](https://amplifly.me/): brain states, how it works, conditions, the manual, ND profiles, wearable status, privacy, FAQ
 - [About](https://amplifly.me/about/): founders, what each part of the app is and can't do yet, where data lives
+- [For employers](https://amplifly.me/enterprise/): workplace pilots for neurodivergent inclusion programs. Same app, same privacy; the employer never sees anyone's data. Outcomes come from participant surveys, not app data. Inquiry form on the page.
 - [Support](https://amplifly.me/support/): contact and common questions (getting started, accounts, sync, notifications, deleting data)
 - [Privacy policy](https://amplifly.me/privacy-policy/)
 - [Terms of service](https://amplifly.me/terms-of-service/)
