@@ -6,8 +6,8 @@ import Doc from '../components/Doc.astro';
 import { APP_STORE_NAME } from '../consts';
 import { webPage, breadcrumbs } from '../lib/schema';
 
-const lastUpdated = 'November 2026';
-const lastUpdatedIso = '2026-11';
+const lastUpdated = 'December 2026';
+const lastUpdatedIso = '2026-12';
 const privacyDescription = "Amplifly's privacy policy. Everything you log is stored on your device and synced to your account; every algorithm runs on your device. No analytics, no advertising, no data sales.";
 ---
 
@@ -30,7 +30,7 @@ const privacyDescription = "Amplifly's privacy policy. Everything you log is sto
         <h2>The short version</h2>
         <p>
           Everything you do in Amplifly — brain check-ins, flow and focus sessions, your ND profile,
-          your own tools and insights, the things you track with "Today I…", the recommendation model — is stored on your device, and every
+          your own tools and insights, the things you track with "Today I…", your Amps and Looks, the recommendation model — is stored on your device, and every
           algorithm runs on your device. Amplifly requires an account to use, so that data also syncs
           to your account: encrypted in transit, stored encrypted at rest on Supabase's servers, and
           never sold, shared, or used for any purpose other than keeping your data available to you.
@@ -51,16 +51,18 @@ const privacyDescription = "Amplifly's privacy policy. Everything you log is sto
           <li>Tools you add yourself and self-insights you record</li>
           <li>"Today I…" day tracking: the items you track (built-in or your own) and the days you marked them, with any amount you entered</li>
           <li>Your name (optional, used only for personalized greetings)</li>
-          <li>The recommendation engine's learned state (Beta posteriors per condition/context cell) and its outcome history</li>
+          <li>The recommendation engine's learned state (Beta posteriors per condition/context cell) and its outcome history, including your answers to the "Did it help?" question</li>
+          <li>Amps: the ledger of what you earned and spent (kind, amount, day), your lifetime totals, streak and banked rest days, and the Looks and flair you own and have equipped</li>
         </ul>
         <p>
-          Your theme and notification preferences are also stored on your device, but they are not
-          synced. Reminders and Focus-timer break alerts are local notifications scheduled by your
-          phone; the app does not register for push notifications.
+          Your light or dark setting and notification preferences are also stored on your device, but they
+          are not synced. Reminders and Focus-timer break alerts are local notifications scheduled by your
+          phone: the app plans them on the device from what you have already logged that day, and it does
+          not register for push notifications.
         </p>
         <p>
           Local storage is capped so it stays bounded — the most recent 2,000 brain check-ins,
-          2,000 flow sessions, 10,000 day-tracking entries, 500 recommendation outcomes, 50 self-insights, and 100 custom tools.
+          2,000 flow sessions, 10,000 day-tracking entries, 500 recommendation outcomes, 400 Amps ledger entries (your totals are kept separately), 50 self-insights, and 100 custom tools.
         </p>
       </section>
 
@@ -73,7 +75,7 @@ const privacyDescription = "Amplifly's privacy policy. Everything you log is sto
         </p>
         <ul>
           <li>Your email address is stored by Supabase for authentication. Password resets are handled by emailing you a one-time code.</li>
-          <li>Your brain checks, sessions, profile, custom tools, insights, and recommender state are synced to Supabase's servers and stored encrypted at rest.</li>
+          <li>Your brain checks, sessions, profile, custom tools, insights, day tracking, Amps, and recommender state are synced to Supabase's servers and stored encrypted at rest.</li>
           <li>Sync runs in the background and never blocks the app. Once you are signed in, Amplifly works offline — an account is required, but a live connection is not.</li>
           <li>Signing out immediately stops syncing. Your local data stays on your device. Signing in again with the same account keeps it; signing in with a different account clears the local data first.</li>
         </ul>
@@ -99,9 +101,9 @@ const privacyDescription = "Amplifly's privacy policy. Everything you log is sto
         <h2>The recommendation engine and flow forecast</h2>
         <p>
           The recommendation engine is a Thompson-sampling contextual bandit. All computation
-          runs on your device. The model's learned posteriors sync to your account so your
-          learning carries across devices — but nothing is used for advertising or shared with
-          anyone.
+          runs on your device. Its outcome log, including your thumbs up or down and your answers
+          to the "Did it help?" question, syncs to your account so your learning carries across
+          devices — but nothing is used for advertising or shared with anyone.
         </p>
         <p>
           The flow forecast uses a small neural network trained on synthetic data built from

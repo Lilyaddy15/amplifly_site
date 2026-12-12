@@ -219,7 +219,7 @@ body.amp { margin: 0; background: var(--white); color: var(--deep-navy); font-fa
 .loop__track { stroke: var(--line); }
 .loop__arc { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset 600ms var(--ease); }
 [data-theme="paper"] .loop__arc { stroke: var(--deep-navy); }
-.loop__shots { position: relative; width: min(300px, 72vw); aspect-ratio: 1284 / 2778; }
+.loop__shots { position: relative; width: min(300px, 72vw); aspect-ratio: 1320 / 2868; }
 .loop__shots img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 22px; opacity: 0; transform: translateY(12px) scale(.98); transition: opacity 480ms var(--ease), transform 480ms var(--ease); box-shadow: 0 30px 60px -30px rgba(21, 39, 63, .45); }
 .loop__shots img.is-on { opacity: 1; transform: none; }
 @media (min-width: 960px) { .loop { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; } }
@@ -250,6 +250,11 @@ body.amp { margin: 0; background: var(--white); color: var(--deep-navy); font-fa
 /* ---------- Phone shot ---------- */
 .shot { display: block; width: 100%; max-width: 320px; height: auto; border-radius: 22px; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .5); }
 .shot--center { margin: 0 auto; }
+/* Two phone shots side by side (Amps section), the second one dropped a little. */
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; max-width: 560px; }
+.duo .shot { max-width: none; }
+.duo .shot:nth-child(2) { margin-top: 56px; }
+[data-theme="blue"] .h2 em { color: var(--white); }
 
 /* ---------- Conditions ---------- */
 .phases { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 9999px; background: var(--surface-raised); width: fit-content; max-width: 100%; margin-bottom: 32px; }

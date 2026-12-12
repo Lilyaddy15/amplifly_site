@@ -6,7 +6,8 @@ const phases = [
     label: 'Primers',
     blurb: 'Set up the conditions before you sit down.',
     conditions: [
-      { title: 'Box Breathing', label: '4-4-4-4 breath', duration: '2 min', desc: 'Drops your heart rate and clears the static so you can sit down to focused work.' },
+      { title: 'Box Breathing', label: '4-4-4-4 breath', duration: '2 min', guided: true, desc: 'Drops your heart rate and clears the static so you can sit down to focused work.' },
+      { title: 'Even Breathing', label: '5 in, 5 out', duration: '2 min', guided: true, desc: 'Five seconds in, five seconds out, no holding. A slow, steady rhythm to settle into before you start.' },
       { title: 'Movement Snack', label: '5 min of movement', duration: '5 min', desc: 'Five minutes of any movement before deep work. Drains buzzing energy into a sharper state.' },
       { title: 'One Tab Only', label: 'Close everything else', duration: '1 min', desc: 'Close every tab and app except the one you need. Open tabs are the strongest predictor of context-switching.' },
       { title: 'Flow Playlist', label: 'Same music, every time', duration: 'Ongoing', desc: 'Play the same instrumental playlist every time you do deep work. Over weeks, the music becomes a primer.' },
@@ -29,6 +30,7 @@ const phases = [
     conditions: [
       { title: 'Flow Debrief', label: '60-second log', duration: '1 min', desc: 'When a session ends, take 60 seconds to log what happened. The data is what builds your operating manual.' },
       { title: 'Horizontal Rest', label: 'Lie flat, 10 min', duration: '10 min', desc: 'Not a nap. Lie flat, no inputs, for 10 minutes. ND brains need real downstate, not just couch-and-phone.' },
+      { title: '4-7-8 Breathing', label: 'In 4, hold 7, out 8', duration: '1 min', guided: true, desc: 'A short breath in, a long hold, and an even longer breath out. Slows everything down when you need to come off a busy stretch.' },
     ],
   },
   {
@@ -39,6 +41,7 @@ const phases = [
       { title: 'Brain Dump', label: 'Empty your head onto paper', duration: '5 min', desc: 'Set a 5-minute timer and write down every loose thread in your head. The point is the emptying, not the list.' },
       { title: 'One Anchor Task', label: 'Pick one thing', duration: '5–15 min', desc: 'When you can\'t think clearly enough to plan, pick ONE concrete, finishable task and do only that.' },
       { title: '5-4-3-2-1 Grounding', label: 'Use your senses to land', duration: '3 min', desc: 'Five things you see, four you feel, three you hear, two you smell, one you taste. Pulls you out of your head and into the room.' },
+      { title: 'Double-Inhale Sigh', label: 'Two breaths in, one long out', duration: '1 min', guided: true, desc: 'A breath in, a second short sip on top, then one long breath out. The quickest reset here when everything feels like too much.' },
     ],
   },
 ];
@@ -48,7 +51,7 @@ const phases = [
     <header class="sh">
       <div class="sh__num" aria-hidden="true">03</div>
       <div>
-        <p class="eyebrow">12 built in · 4 phases · plus your own</p>
+        <p class="eyebrow">15 built in · 4 phases · plus your own</p>
         <h2 class="h2 sh__title wipe">Not coping mechanisms. <em>Levers you pull on purpose.</em></h2>
       </div>
     </header>
@@ -59,12 +62,16 @@ const phases = [
           Each condition is evidence-informed and phase-matched. Amplifly learns which ones work for
           your brain state, time of day and ND profile, then puts those first.
         </p>
+        <p class="body">
+          The four breathing tools are guided: an animation timed to the pattern breathes with you, so
+          you follow a circle instead of counting.
+        </p>
         <div class="own">
           <h3>Bring your own, too.</h3>
           <p class="small" style="font-size:16px;line-height:26px">
             Add something you already know works and it joins the list as a first-class option. Mark
-            thumbs up or down on any condition, or tag the one you used when you log a session. The
-            recommender updates on your device.
+            thumbs up or down on any condition, answer the quick "Did it help?" Today asks afterward,
+            or tag the one you used when you log a session. The recommender updates on your device.
           </p>
           <div class="actions" style="margin-top:20px">
             <a class="btn btn--solid" href="/#download">Get the app <span class="arrow">→</span></a>
@@ -85,7 +92,7 @@ const phases = [
               {p.conditions.map(c => (
                 <li>
                   <h3>{c.title} <span class="tag">· {c.label}</span></h3>
-                  <span class="dur">{c.duration}</span>
+                  <span class="dur">{c.duration}{c.guided && ' · guided'}</span>
                   <p>{c.desc}</p>
                 </li>
               ))}

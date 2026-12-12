@@ -3,22 +3,22 @@ const steps = [
   {
     title: 'Check your brain',
     desc: 'Buzzing, Sharp, Flat, Foggy or Scattered. Takes five seconds. Brains shift through the day, so check in again whenever yours does. Each check-in is timestamped.',
-    shot: '02-brain-states', alt: 'The Amplifly Today screen asking what kind of brain you have today, with the five states.',
+    shot: '06-brain-states', alt: 'The Amplifly Today screen asking what kind of brain you have today, with the five states.',
   },
   {
     title: 'Get matched conditions',
-    desc: 'Primers, Protectors, Recovery and Resets: twelve built in, plus your own. An on-device recommender ranks them for your brain state, the time of day and your ND profile, then learns from your thumbs up or down and your best sessions.',
-    shot: '06-conditions', alt: 'The Conditions tab showing top picks for a Sharp brain.',
+    desc: 'Primers, Protectors, Recovery and Resets: fifteen built in, four of them with guided breathing, plus your own. An on-device recommender ranks them for your brain state, the time of day and your ND profile, then learns from your thumbs up or down, a quick "Did it help?" afterward, and your best sessions.',
+    shot: '08-conditions', alt: 'The Conditions tab showing top picks for a Sharp brain.',
   },
   {
     title: 'Log a flow session',
     desc: 'What you worked on, how long, how locked in you were, what helped and what drained you. About 60 seconds. Or run the Focus timer, and when you stop it the log opens with the time already filled in.',
-    shot: '05-flow', alt: 'The Flow tab with recent sessions, star ratings, and what helped or drained.',
+    shot: '09-flow', alt: 'The Flow tab with recent sessions, star ratings, and what helped or drained.',
   },
   {
     title: 'Your manual builds',
     desc: 'After a few sessions the Manual tab fills in: when you flow, your brain through the day, which states produce your best work, what gets you in, what pulls you out, and what the recommender has learned.',
-    shot: '03-manual', alt: 'The Manual tab: how you work best, with flow hours, streaks and when you flow.',
+    shot: '07-manual', alt: 'The Manual tab: how you work best, with flow hours, streaks and when you flow.',
   },
 ];
 ---
@@ -36,7 +36,8 @@ const steps = [
       <div>
         <p class="body" style="max-width:52ch;margin-bottom:28px">
           Not another wellness tracker: a tool for spending more hours in your zone. It's a feedback
-          loop that gets smarter the more you use it, without extra work from you.
+          loop that gets smarter the more you use it, without extra work from you. Every log earns Amps,
+          too.
         </p>
         <ol class="loop__steps">
           {steps.map((s, i) => (
@@ -63,7 +64,7 @@ const steps = [
               class={i === 0 ? 'is-on' : ''}
               src={`/images/app/${s.shot}-480.webp`}
               srcset={`/images/app/${s.shot}-480.webp 480w, /images/app/${s.shot}-900.webp 900w`}
-              sizes="300px" width="1284" height="2778" alt={s.alt}
+              sizes="300px" width="1320" height="2868" alt={s.alt}
               loading={i === 0 ? 'eager' : 'lazy'} decoding="async"
             />
           ))}

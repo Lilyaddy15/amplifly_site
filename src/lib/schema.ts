@@ -14,7 +14,7 @@ const APP_ID = `${SITE}/#app`;
 export const SITE_DESCRIPTION =
   'Amplifly is a flow and strengths app for neurodivergent minds (ADHD, autism, AuDHD and more). ' +
   'Check in with one of five brain states, get conditions matched to that state, log flow sessions ' +
-  'or run the Focus timer, and build a personal operating manual from your own data. ' +
+  'or run the Focus timer, and build a personal operating manual from your own data. Every honest log earns Amps. ' +
   `On the App Store and Google Play as ${APP_STORE_NAME}.`;
 
 export const organization = {
@@ -40,15 +40,18 @@ export const website = {
   publisher: { '@id': ORG_ID },
 };
 
+// File names match appstore-screenshots/1.4.0/raw/ in the app repo.
 const screenshots = [
-  ['01-home', 'The Today screen with the current brain state and matched conditions'],
-  ['02-brain-states', 'Choosing one of the five brain states: Buzzing, Sharp, Flat, Foggy, Scattered'],
-  ['06-conditions', 'The Conditions tab ranking primers, protectors, recovery and resets for the current state'],
-  ['05-flow', 'The Flow tab with logged sessions, ratings, helpers and drains'],
-  ['07-focus', 'The Focus timer'],
-  ['03-manual', 'The Manual tab: when you flow, your usual brain, what gets you in and what pulls you out'],
-  ['04-brain-through-day', 'Your brain through the day, built from timestamped check-ins'],
-  ['08-profile', 'Profile and ND profile settings'],
+  ['01-home', 'The Today screen with the current brain state, matched conditions and the day\'s timeline of check-ins'],
+  ['06-brain-states', 'Choosing one of the five brain states: Buzzing, Sharp, Flat, Foggy, Scattered'],
+  ['08-conditions', 'The Conditions tab ranking primers, protectors, recovery and resets for the current state'],
+  ['05-breathing', 'A guided breathing tool: the animated circle timed to the pattern'],
+  ['09-flow', 'The Flow tab with logged sessions, ratings, helpers and drains'],
+  ['07-manual', 'The Manual tab: hours in flow, consistency, when you flow, and what gets you in'],
+  ['04-history', 'The History tab: a month calendar colored by brain state, with flow graphs'],
+  ['10-today-i', '"Today I…" day tracking: sleep, exercise, caffeine and your own items'],
+  ['02-amps', 'The Amps screen: level, a streak that pauses, and today\'s earnings with their daily caps'],
+  ['03-looks', 'Looks: canvas, highlight and glow colors bought with Amps, tried on before buying'],
 ];
 
 export const app = {
@@ -74,12 +77,14 @@ export const app = {
   })),
   featureList: [
     `Five brain states (${STATES.map(s => s.label).join(', ')}) with timestamped check-ins you can update through the day`,
-    'Twelve built-in conditions across four phases (Primers, Protectors, Recovery, Resets), plus your own',
-    'On-device Thompson-sampling recommender that learns from your feedback, keyed to ND profile, brain state and time of day',
+    'Fifteen built-in conditions across four phases (Primers, Protectors, Recovery, Resets), four with guided breathing, plus your own',
+    'On-device Thompson-sampling recommender that learns from your feedback and a quick "Did it help?" follow-up, keyed to ND profile, brain state and time of day',
     'Flow session logging and a Focus timer (25, 50, 90 minutes or open-ended) that fills in the log for you',
     'Flow Forecast: a small on-device neural network that says when it is running on priors rather than your data',
     'Personal operating manual built from your own check-ins and sessions',
     'History: a brain-state calendar, flow graphs and "Today I…" day tracking',
+    'Amps earned for every log (capped per day), levels from Spark to Supernova, and a streak that pauses instead of breaking',
+    'Looks: canvas, highlight and glow colors plus profile flair, bought with Amps; no in-app purchases',
     '15 neurodivergent profiles, including ADHD, Autism, AuDHD, Dyslexia and Dyscalculia',
     'Account with cross-device sync; works offline once signed in; no analytics, ads or crash reporting',
   ],

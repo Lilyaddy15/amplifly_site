@@ -1,11 +1,12 @@
 # Amplifly
 
-> Amplifly is a flow and strengths app for neurodivergent minds (ADHD, autism, AuDHD, dyslexia, dyscalculia and more). You check in with one of five brain states, get "conditions" matched to that state, log flow sessions or run a Focus timer, and the app builds a personal operating manual from your own data. It is on the App Store and Google Play as "Amplifly Lite" ($2.99, iPhone and Android). Website: https://amplifly.me
+> Amplifly is a flow and strengths app for neurodivergent minds (ADHD, autism, AuDHD, dyslexia, dyscalculia and more). You check in with one of five brain states, get "conditions" matched to that state, log flow sessions or run a Focus timer, and the app builds a personal operating manual from your own data. Every honest log earns Amps, which you spend on the app's colors. It is on the App Store and Google Play as "Amplifly Lite" ($2.99, iPhone and Android). Website: https://amplifly.me
 
 ## Key facts
 
 - Name: Amplifly. Listed in the app stores as "Amplifly Lite", the software-only release. Same app, same account; the name marks the version that needs no hardware.
-- Platforms: iPhone (App Store, https://apps.apple.com/us/app/amplifly-lite/id6775978052) and Android (Google Play, https://play.google.com/store/apps/details?id=com.amplifly.app). $2.99 one-time on both.
+- Platforms: iPhone (App Store, https://apps.apple.com/us/app/amplifly-lite/id6775978052) and Android (Google Play, https://play.google.com/store/apps/details?id=com.amplifly.app). $2.99 one-time on both. No in-app purchases.
+- Current release: 1.4.0 (December 11, 2026) on both stores. It added Amps, a streak that pauses instead of breaking, Looks, guided breathing, the "Did it help?" follow-up, reminders planned from the day so far, a visual refresh and a new app icon.
 - Made by: Amplifly, founded by Lily Stone, a neurodivergent founder. Contact: hello@amplifly.me (the only support address; there is no amplifly.app domain).
 - Account: required. There is no guest mode. Once signed in the app works offline; the account keeps data backed up and synced across devices.
 - Not a medical product. Amplifly is a self-understanding and focus tool. It does not diagnose, treat or replace therapy or medical care.
@@ -14,21 +15,23 @@
 ## How it works
 
 1. Check your brain. Pick one of five brain states: Buzzing (lots of energy, ideas firing), Sharp (clear, focused), Flat (low energy, neutral), Foggy (hard to think, body heavy), Scattered (overwhelmed, too many tabs open). Each check-in is timestamped and you can update it whenever your brain shifts.
-2. Get matched conditions. Twelve built-in conditions across four phases: Primers (Box Breathing, Movement Snack, One Tab Only, Flow Playlist), Protectors (Do Not Disturb + Timer, Parking Lot, Body Check), Recovery (Flow Debrief, Horizontal Rest) and Resets (Brain Dump, One Anchor Task, 5-4-3-2-1 Grounding). You can add your own conditions and they become first-class options.
-3. Log a flow session. What you worked on, how long, how locked in you were, what helped, what drained you. About 60 seconds. Or run the Focus timer (25, 50, 90 minutes or open-ended, optional breaks) and the log opens with the time already measured.
+2. Get matched conditions. Fifteen built-in conditions across four phases: Primers (Box Breathing, Even Breathing, Movement Snack, One Tab Only, Flow Playlist), Protectors (Do Not Disturb + Timer, Parking Lot, Body Check), Recovery (Flow Debrief, Horizontal Rest, 4-7-8 Breathing) and Resets (Brain Dump, One Anchor Task, 5-4-3-2-1 Grounding, Double-Inhale Sigh). The four breathing tools come with a guided animation timed to the pattern. You can add your own conditions and they become first-class options. After you open a recommendation, Today asks a quick "Did it help?" so the next pick is better.
+3. Log a flow session. What you worked on, how long, how locked in you were, what helped, what drained you, and which condition you used. About 60 seconds. Or run the Focus timer (25, 50, 90 minutes or open-ended, optional breaks) and the log opens with the time already measured.
 4. Your manual builds. The Manual tab shows when you flow, your most common brain state at each time of day, which states produce your best work, what gets you in and pulls you out, and what the recommender has learned. The History tab adds a month calendar colored by brain state, flow graphs, and "Today I…" day tracking (sleep, exercise, caffeine and so on) that compares days with and without each item. These are patterns in your own data, not cause and effect.
+5. Every log earns Amps. Check-ins, flow sessions, Focus timers, "Today I…" items, feedback, self-insights and tools you add each earn a few Amps, capped per kind per day (a "Today I…" item earns the same flat amount whatever the quantity, so nobody is rewarded for logging more caffeine). Levels run Spark, Ember, Current, Surge, Beacon, Storm, Supernova and count lifetime earnings, so spending never demotes. The streak pauses instead of breaking: everyone starts with one banked rest day, earns another every 7 days (up to 3), and a rest day covers a missed day automatically. Streaks of 3, 7, 14 and 30 days multiply earnings.
+6. Spend Amps on Looks: six canvas options (background and cards), seven highlight colors (buttons, active tab, headings, rings) and six glows (the big card on Today), plus six flair emoji for the profile. Anything can be tried on before buying. Amps have no cash value, cannot be bought with money, and there are no in-app purchases.
 
 ## The algorithms, honestly described
 
-- Recommender: a Thompson-sampling contextual bandit that runs on the phone. Each condition is an arm keyed by ND profile, brain state and time of day. It starts from research-cited priors and updates a Beta posterior on every thumbs up/down, tagged session, or 4–5 star session logged within 2 hours of an opened recommendation. After roughly 10–20 outcomes in a context, the user's own data dominates.
+- Recommender: a Thompson-sampling contextual bandit that runs on the phone. Each condition is an arm keyed by brain state and time of day, with research-cited priors per ND profile. It updates on every thumbs up/down, "Did it help?" answer, tagged session, or 4–5 star session logged within 2 hours of an opened recommendation. A context with little evidence of its own borrows a discounted share from similar contexts (same brain state at another time of day, then other states), so one rating moves a condition everywhere for that user; a context's own outcomes always count in full and dominate once there are a few.
 - Flow Forecast: a small neural network with fixed weights, trained on synthetic data built from published research, not on real participants. It runs for profiles that include ADHD, Autism, AuDHD, Dyslexia or Dyscalculia, otherwise the app falls back to a labelled brain-state-by-time-of-day estimate. It tells the user when it is still running on priors rather than their data.
 - Neurodivergent profiles (15): ADHD, Autism, AuDHD, Dyslexia, Dyscalculia, Dyspraxia/DCD, Tourette's/Tics, Sensory Processing, OCD, Anxiety, Depression, PTSD/C-PTSD, Bipolar, Twice Exceptional (2e), Other. Several can be selected; research-cited priors exist for the first five.
 
 ## Privacy and data
 
 - Every check-in, session and setting is written to the phone first and every algorithm runs on the phone. Nothing is sent anywhere to be scored.
-- Data syncs to the user's own account (Supabase), encrypted in transit, so it is there on the next device. It is never sold, shared or used for advertising.
-- No analytics, crash reporting or advertising SDKs. Reminders are local notifications.
+- Data syncs to the user's own account (Supabase), encrypted in transit, so it is there on the next device: check-ins, sessions, profile, custom tools, self-insights, "Today I…" items and marks, the recommender's learned state and outcomes (including "Did it help?" answers), and Amps (ledger, level, streak, rest days, owned Looks and flair). It is never sold, shared or used for advertising.
+- No analytics, crash reporting or advertising SDKs. Reminders are local notifications the phone plans from what has already been logged that day: at most three a day, none for a thing already done, with a Streak nudges switch and a daily check-in time under Profile > Notifications.
 - Sign out and syncing stops; local data stays on the phone. Account deletion: email hello@amplifly.me with the subject "Delete my account" (removed within 7 days).
 - Full policy: https://amplifly.me/privacy-policy/
 
@@ -40,10 +43,10 @@
 
 ## Pages
 
-- [Home](https://amplifly.me/): brain states, how it works, conditions, the manual, ND profiles, wearable status, privacy, FAQ
+- [Home](https://amplifly.me/): brain states, how it works, conditions, the manual, Amps and Looks, ND profiles, wearable status, privacy, FAQ
 - [About](https://amplifly.me/about/): founders, what each part of the app is and can't do yet, where data lives
 - [For employers](https://amplifly.me/enterprise/): workplace pilots for neurodivergent inclusion programs. Same app, same privacy; the employer never sees anyone's data. Outcomes come from participant surveys, not app data. Inquiry form on the page.
-- [Support](https://amplifly.me/support/): contact and common questions (getting started, accounts, sync, notifications, deleting data)
+- [Support](https://amplifly.me/support/): contact and common questions (getting started, accounts, sync, notifications, Amps and Looks, deleting data)
 - [Privacy policy](https://amplifly.me/privacy-policy/)
 - [Terms of service](https://amplifly.me/terms-of-service/)
 

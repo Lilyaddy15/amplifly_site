@@ -1,0 +1,56 @@
+---
+// Amps, the streak that pauses, and Looks, as shipped in Amplifly Lite 1.4.0 (December 2026).
+// The numbers come from utils/ampsRules.ts and utils/looks.ts in the app; keep them in step.
+const pillars = [
+  ['Earn', 'Showing up is 5 Amps, a check-in 10, a flow session 25, a finished Focus timer 15, and a "Today I…" item, a thumbs up or down, a self-insight or a tool you add 3 to 5. Each kind is capped per day.'],
+  ['Levels', 'Spark, Ember, Current, Surge, Beacon, Storm, Supernova. Levels count everything you have ever earned, so spending never demotes you.'],
+  ['Streak', 'Pauses instead of breaking. You start with one banked rest day, earn another every seven days (up to three), and a rest day covers a missed day on its own. Streaks of 3, 7, 14 and 30 days multiply what you earn.'],
+  ['Looks', 'Six canvases, seven highlights and six glows, plus flair for your profile. Tap any of them to try it on; nothing is spent until you say so.'],
+  ['Money', 'None. Amps cannot be bought, sold or cashed out, and there are no in-app purchases. They only ever buy colors.'],
+];
+---
+<section class="band" data-theme="blue" id="amps">
+  <div class="wrap">
+    <header class="sh">
+      <div class="sh__num" aria-hidden="true">05</div>
+      <div>
+        <p class="eyebrow">New in 1.4.0 · Amps, streaks and Looks</p>
+        <h2 class="h2 sh__title wipe">Every honest log earns Amps. <em>Spend them on how the app looks.</em></h2>
+      </div>
+    </header>
+
+    <div class="split">
+      <div class="col-a">
+        <p class="body">
+          Check-ins, flow sessions, Focus timers, "Today I…" items, feedback, self-insights and the tools
+          you add all earn Amps. Each kind is capped per day, and a "Today I…" item earns the same whether
+          you mark one coffee or four, so there is never a reason to log something that didn't happen. The
+          recommender and your manual learn from the same entries; Amps just make them count right away.
+        </p>
+        <p class="body">
+          Your streak pauses instead of breaking. Everyone starts with a banked rest day, you earn another
+          every seven days, and a rest day covers a missed day automatically. No guilt-trip streaks: a hard
+          reset to zero is where people quit, so there isn't one.
+        </p>
+        <ul class="sections">
+          {pillars.map(([b, t]) => <li><b>{b}</b><span>{t}</span></li>)}
+        </ul>
+      </div>
+
+      <div class="col-b">
+        <div class="duo">
+          <img class="shot"
+            src="/images/app/02-amps-480.webp"
+            srcset="/images/app/02-amps-480.webp 480w, /images/app/02-amps-900.webp 900w"
+            sizes="(min-width: 960px) 260px, 44vw" width="1320" height="2868" loading="lazy" decoding="async"
+            alt="The Amps screen: level and progress ring, a 20-day streak with two rest days banked, and today's earnings with each kind's daily cap." />
+          <img class="shot"
+            src="/images/app/03-looks-480.webp"
+            srcset="/images/app/03-looks-480.webp 480w, /images/app/03-looks-900.webp 900w"
+            sizes="(min-width: 960px) 260px, 44vw" width="1320" height="2868" loading="lazy" decoding="async"
+            alt="The Spend section: a rest day for 150 Amps, then canvas and highlight colors with their prices, one of each being tried on." />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

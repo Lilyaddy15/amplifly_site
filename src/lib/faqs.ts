@@ -23,7 +23,7 @@ export const faqs: Faq[] = [
   },
   {
     q: 'How does the recommendation engine actually work?',
-    a: 'It\'s a Thompson-sampling contextual bandit. Each condition is an "arm" keyed by your ND profile, brain state, and time of day. The bandit starts from research-cited priors and updates a Beta posterior every time you give feedback — thumbs up/down, a condition you tag when logging a session, or a 4–5★ flow session logged within 2 hours of a recommendation you opened. All computation runs on your device.',
+    a: 'It\'s a Thompson-sampling contextual bandit. Each condition is an "arm" keyed by your ND profile, brain state, and time of day. The bandit starts from research-cited priors and updates a Beta posterior every time you give feedback — thumbs up/down, the quick "Did it help?" Today asks after you open a recommendation, a condition you tag when logging a session, or a 4–5★ flow session logged within 2 hours of a recommendation you opened. A context with little evidence of its own borrows a discounted share from similar moments (the same brain state at another time of day, then other states), so one rating moves a condition everywhere for you; a context\'s own outcomes always count in full. All computation runs on your device.',
   },
   {
     q: 'Do I have to remember to log sessions?',
@@ -31,7 +31,7 @@ export const faqs: Faq[] = [
   },
   {
     q: 'Can I add my own conditions?',
-    a: 'Yes. If you already know something works for you, add it as your own tool — name it, pick the phase it fits, and tag the brain states it helps. It shows up alongside the twelve built-ins and becomes a first-class option the recommender learns about, exactly like the built-ins. You can also record self-insights ("X helps when I\'m Y", "mornings are high-energy"), which seed the recommender and the forecast as weak priors that your real data overrides.',
+    a: 'Yes. If you already know something works for you, add it as your own tool — name it, pick the phase it fits, and tag the brain states it helps. It shows up alongside the fifteen built-ins and becomes a first-class option the recommender learns about, exactly like the built-ins. You can also record self-insights ("X helps when I\'m Y", "mornings are high-energy"), which seed the recommender and the forecast as weak priors that your real data overrides.',
   },
   {
     q: 'What neurodivergent profiles does it support?',
@@ -47,7 +47,7 @@ export const faqs: Faq[] = [
   },
   {
     q: 'Is my data private?',
-    a: 'Yes. Everything is stored on your device and all computation happens there. Your data also syncs to your account — encrypted in transit and stored on Supabase\'s servers solely so it\'s there on your next device. It is never sold, shared, or used for advertising, and we collect no analytics or crash reports. You can delete your account and everything in it by emailing us.',
+    a: 'Yes. Everything is stored on your device and all computation happens there. Your data, Amps included, also syncs to your account — encrypted in transit and stored on Supabase\'s servers solely so it\'s there on your next device. It is never sold, shared, or used for advertising, and we collect no analytics or crash reports. You can delete your account and everything in it by emailing us.',
   },
   {
     q: 'What platforms is it on?',
@@ -56,6 +56,22 @@ export const faqs: Faq[] = [
   {
     q: 'Can I look back at how my days went?',
     a: 'Yes. The History tab shows a month calendar colored by each day\'s brain state; tap a day to see its check-ins and sessions. Week, Month and All-time graphs show your minutes in flow, how locked in you were, your brain-state mix, and the conditions, helpers and drains that showed up. "Today I…" lets you mark things like sleep, exercise, time outside or caffeine (13 built in, plus your own, with an optional amount), and History compares days with and without each one. Those comparisons are patterns in your own data, not cause and effect.',
+  },
+  {
+    q: 'What are Amps?',
+    a: 'Points for using the app honestly. Showing up, a brain check-in, a flow session, a finished Focus timer, a "Today I…" item, a thumbs up or down, a self-insight and a tool you add each earn a few Amps, and each kind is capped per day, so the only way to earn more is to keep showing up. A "Today I…" item earns the same whether you mark one coffee or four. Levels run from Spark to Supernova on everything you have ever earned, so spending never demotes you. Amps have no cash value, cannot be bought with money, and there are no in-app purchases.',
+  },
+  {
+    q: 'Does it have streaks? I hate streaks.',
+    a: 'A streak that pauses instead of breaking. Everyone starts with one banked rest day, you earn another every seven days (up to three) or can buy one with Amps, and a rest day covers a missed day automatically, so a bad week is not a reset to zero. Streaks of 3, 7, 14 and 30 days multiply what you earn. You can switch off the evening streak nudges under Profile > Notifications.',
+  },
+  {
+    q: 'Can I change how the app looks?',
+    a: 'Yes. Looks are what you spend Amps on: six canvases (the background and cards), seven highlight colors (buttons, the active tab, headings and rings) and six glows (the big card on Today), plus flair for your profile. Tap any of them to try it on; nothing is spent until you confirm. Find them on the Today tab, under the Amps card, in the Spend section.',
+  },
+  {
+    q: 'Is there guided breathing?',
+    a: 'Yes. Box Breathing, Even Breathing (5 in, 5 out), 4-7-8 and the Double-Inhale Sigh each come with an animation timed to the pattern, so you follow a circle instead of counting. They live in Conditions with everything else, matched to the brain states they help.',
   },
   {
     q: 'Can Amplifly replace therapy or medical support?',

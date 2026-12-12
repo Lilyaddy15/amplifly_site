@@ -5,7 +5,7 @@ import PageHead from '../components/PageHead.astro';
 import { APP_STORE_NAME } from '../consts';
 import { webPage, breadcrumbs, faqPage } from '../lib/schema';
 
-const supportDescription = 'Get help with Amplifly: contact hello@amplifly.me, and answers to common questions about getting started, accounts, sync across devices, notifications, and deleting your data.';
+const supportDescription = 'Get help with Amplifly: contact hello@amplifly.me, and answers to common questions about getting started, accounts, sync across devices, notifications, Amps and Looks, and deleting your data.';
 
 const supportEmail = 'hello@amplifly.me';
 
@@ -36,7 +36,23 @@ const topics = [
   },
   {
     q: 'I\'m not getting reminders / notifications',
-    a: 'Reminders are off by default. Turn them on under Profile > Notifications, where you can set a daily check-in time and turn on the "Your flow window is open" reminder, which is timed to your peak flow hour (10 AM until you have logged enough sessions). Also make sure notifications are enabled for Amplifly in your device Settings > Notifications. Reminders are local and optional — the app works fully without them.',
+    a: 'Reminders are on by default: the app asks for notification permission the first time you open it, so check that Amplifly is allowed under your device Settings > Notifications (the app points you there if it was turned off). Reminders are planned from what you have already done today — at most three a day, and none for a thing you have already logged, so a day you checked in early gets no check-in reminder. Under Profile > Notifications you can set the daily check-in time, the "Your flow window is open" reminder (timed to your peak flow hour once you have logged enough sessions), and the Streak nudges switch for the evening reminder. Reminders are local and optional — the app works fully without them.',
+  },
+  {
+    q: 'What are Amps, and how do I earn them?',
+    a: 'Amps are points for using the app honestly. Showing up, a brain check-in, a flow session, a finished Focus timer, a "Today I…" item, a thumbs up or down, a self-insight and a tool you add each earn a few, and each kind is capped per day, so once a kind is capped the entry still counts for your manual but earns nothing more until tomorrow. Tap the Amps card on the Today tab to see today\'s earnings, your level (Spark up to Supernova) and your streak. Amps have no cash value, cannot be bought with money, and there are no in-app purchases.',
+  },
+  {
+    q: 'My streak says it paused. What is a rest day?',
+    a: 'Your streak pauses instead of breaking. Everyone starts with one banked rest day, you earn another every seven days (up to three), and you can buy one with Amps under Spend. When you miss a day, a rest day covers it automatically and the streak carries on; rested days bridge the streak but do not add to it. If you would rather not get the evening reminder, turn off Streak nudges under Profile > Notifications.',
+  },
+  {
+    q: 'How do I change the app\'s colors?',
+    a: 'Open the Today tab, tap the Amps card, and scroll to Spend. Looks come in three slots — canvas (the background and cards), highlight (buttons, the active tab, headings and rings) and glow (the big card on Today) — plus flair for your profile. Tap any option to try it on across the whole app; nothing is spent until you confirm the purchase with Amps. Every Look has a light and a dark version, so your choice survives switching themes.',
+  },
+  {
+    q: 'Where is guided breathing?',
+    a: 'On the Conditions tab, open Box Breathing, Even Breathing, 4-7-8 Breathing or the Double-Inhale Sigh and start the guide. A circle grows and shrinks in time with the pattern and tells you when to breathe in, hold and breathe out, so you do not have to count. Each tool is matched to the brain states it helps, like every other condition.',
   },
   {
     q: 'How do I delete my data or account?',

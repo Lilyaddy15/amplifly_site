@@ -41,7 +41,7 @@ const what = [
           },
           {
             title: 'A condition recommender that learns',
-            desc: 'Twelve built-in conditions across four phases — primers, protectors, recovery, and resets — plus any tool you add yourself, which becomes a first-class option with the same standing as the built-ins. An on-device Thompson-sampling bandit learns which conditions work for your specific brain state, time of day, and ND profile. It starts from research priors and anything you tell it about yourself, and after roughly ten to twenty real outcomes in a cell, your own results outweigh both.',
+            desc: 'Fifteen built-in conditions across four phases — primers, protectors, recovery, and resets — four of them guided breathing tools with an animation timed to the pattern, plus any tool you add yourself, which becomes a first-class option with the same standing as the built-ins. An on-device Thompson-sampling bandit learns which conditions work for your specific brain state, time of day, and ND profile, from your thumbs up or down, the quick "Did it help?" Today asks after you open a pick, and the sessions you log. It starts from research priors and anything you tell it about yourself, borrows from similar moments while a context is new, and after a few real outcomes in a cell, your own results outweigh everything else.',
           },
           {
             title: 'A flow logger',
@@ -57,7 +57,11 @@ const what = [
           },
           {
             title: 'Your operating manual',
-            desc: 'The Manual tab synthesises everything into a living document: your sharpest hour, your highest-flow brain state, your top helpers and drains, your streaks, what the recommender has figured out. The more you log, the sharper it gets.',
+            desc: 'The Manual tab synthesizes everything into a living document: your sharpest hour, your highest-flow brain state, your top helpers and drains, your streaks, what the recommender has figured out. The more you log, the sharper it gets.',
+          },
+          {
+            title: 'Amps, a streak that pauses, and Looks',
+            desc: 'Every honest log earns Amps: showing up, check-ins, flow sessions, finished Focus timers, "Today I…" items, feedback, self-insights and tools you add, each capped per day so a fake entry is never worth typing. Levels run from Spark to Supernova on lifetime earnings. The streak pauses instead of breaking: you start with one banked rest day, earn another every seven days, and a rest day covers a missed day by itself. Amps buy Looks — canvas, highlight and glow colors, plus profile flair — and nothing else. They have no cash value and there are no in-app purchases.',
           },
         ];
 
@@ -72,11 +76,11 @@ const data = [
           },
           {
             title: 'What syncs',
-            desc: 'Your name and ND profile, brain check-ins, flow sessions, the recommender\'s learned state and each outcome it learned from, the things you told it about yourself, any tools you added, and your "Today I…" items and the days you marked them. That is the whole list for the version on the App Store and Google Play today.',
+            desc: 'Your name and ND profile, brain check-ins, flow sessions, the recommender\'s learned state and each outcome it learned from (your "Did it help?" answers included), the things you told it about yourself, any tools you added, your "Today I…" items and the days you marked them, and your Amps: the ledger, level, streak, rest days, and the Looks and flair you own. That is the whole list for the version on the App Store and Google Play today. Your light or dark setting and notification preferences stay on the phone.',
           },
           {
             title: 'Every algorithm runs on your phone',
-            desc: 'The recommender and the flow forecast are plain code inside the app. Nothing you log is sent anywhere to be scored, and no model is trained on our servers. There are no analytics, crash-reporting, or advertising SDKs in the app. Break reminders are local notifications scheduled by your phone.',
+            desc: 'The recommender and the flow forecast are plain code inside the app. Nothing you log is sent anywhere to be scored, and no model is trained on our servers. There are no analytics, crash-reporting, or advertising SDKs in the app. Reminders are local notifications your phone plans from what you have already logged that day: at most three, and none for a thing already done.',
           },
           {
             title: 'The wearable version',
@@ -94,7 +98,7 @@ const values = [
           { title: 'ND brains, not \'fixed\' brains', desc: 'Amplifly doesn\'t treat neurodivergence as a problem to solve. It treats it as a context to understand.' },
           { title: 'Privacy as a feature', desc: 'Your data is yours. Written to your phone first, computed on your phone, synced only to your own account so it survives a new device. Fully explained, no surprises.' },
           { title: 'Honest technology', desc: 'The recommendation engine is a Thompson-sampling bandit, not "AI magic." The forecast is a neural network with documented architecture, and it tells you when it is running on synthetic priors versus your data. We explain how things work — and we say what is shipped versus still in development.' },
-          { title: 'Progress over perfection', desc: 'Missed a day? Your streak resets but your posteriors don\'t. The app never punishes you for being human.' },
+          { title: 'Progress over perfection', desc: 'Missed a day? A banked rest day covers it and your streak pauses instead of resetting, and your posteriors never reset either. The app never punishes you for being human.' },
         ];
 ---
 
@@ -148,7 +152,7 @@ const values = [
         <div class="sh__num" aria-hidden="true">02</div>
         <div>
           <p class="eyebrow">What Amplifly actually is</p>
-          <h2 class="h2 sh__title wipe">Six parts. <em>No magic.</em></h2>
+          <h2 class="h2 sh__title wipe">Seven parts. <em>No magic.</em></h2>
         </div>
       </header>
       <div class="split">
@@ -202,8 +206,8 @@ const values = [
           <h3>{APP_STORE_NAME}</h3>
           <p class="body">
             The software-only release, on the App Store for iPhone and Google Play for Android. Everything
-            described above (brain states, conditions, the recommender, the forecast, the Focus timer,
-            History, day tracking, the manual) with no hardware required.
+            described above (brain states, conditions with guided breathing, the recommender, the forecast, the
+            Focus timer, History, day tracking, the manual, Amps and Looks) with no hardware required.
           </p>
           <p style="display:flex;flex-wrap:wrap;gap:8px 20px"><a class="link" href={APP_STORE_URL} target="_blank" rel="noopener">Get it on the App Store</a> <a class="link" href={PLAY_STORE_URL} target="_blank" rel="noopener">Get it on Google Play</a></p>
         </div>
